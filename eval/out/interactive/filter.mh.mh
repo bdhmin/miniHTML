@@ -1,0 +1,11 @@
+.col.gap4.p6.maxw480px.mx-auto
+  input.field[placeholder="Search contacts" filters=#contacts]
+  ul#contacts.col.gap1.list-none.m0.p0
+    li.row.between.p2 Ada Lovelace | ada.lovelace@example.com
+    li.row.between.p2 Alan Turing | alan.turing@example.com
+    li.row.between.p2 Grace Hopper | grace.hopper@example.com
+    li.row.between.p2 Linus Torvalds | linus.torvalds@example.com
+    li.row.between.p2 Margaret Hamilton | margaret.hamilton@example.com
+    li.row.between.p2 Tim Berners-Lee | tim.berners-lee@example.com
+    li.row.between.p2 Barbara Liskov | barbara.liskov@example.com
+    li.row.between.p2 Dennis Ritchie | dennis.ritchie@example.com

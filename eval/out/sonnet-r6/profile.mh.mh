@@ -1,0 +1,20 @@
+card stack6 maxw560px mx-auto
+  stack1
+    # Profile settings
+    hint Update your photo and personal details.
+  form stack5 [action=/settings/profile method=post]
+    row4
+      avatar size64px bg-blue1 JK
+      stack1
+        button:button [name=change-photo] Change photo
+        hint JPG or PNG, up to 2 MB.
+    input:text[name=name required] Full name | Jane Kim
+    input:email[name=email required] Email | jane@example.com
+    textarea[name=bio rows=4] Bio | Tell us a little about yourself
+    select[name=timezone] Timezone
+      option[value=America/Los_Angeles] Pacific Time (PT)
+      option[value=America/New_York] Eastern Time (ET)
+      option[value=Europe/London] Greenwich Mean Time (GMT)
+    row3 end bt pt4
+      button:button ghost Cancel
+      button:submit primary Save changes

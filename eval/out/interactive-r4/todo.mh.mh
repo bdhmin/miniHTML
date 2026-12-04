@@ -1,0 +1,10 @@
+card stack4 maxw480px mx-auto
+  form row2 [adds=#list]
+    input grow [name=task required] New task
+    button:submit primary Add
+  ul#list stack1
+    template
+      li between
+        input:checkbox {task}
+        button ghost [removes] Remove
+  hint [counts="#list input:not(:checked)"] {n} remaining

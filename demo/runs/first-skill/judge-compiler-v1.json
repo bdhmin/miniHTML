@@ -1,0 +1,242 @@
+{
+ "dashboard-sonnet-2026-12-04T17-44-52-166Z": {
+  "id": "dashboard",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "A looks more finished: it has a sidebar with icons, tighter type, eight weeks in the bar chart and dollar figures for each channel, while B's \"Export report\" button and KPI deltas wrap awkwardly."
+ },
+ "inbox-opus-2026-12-04T17-35-37-171Z": {
+  "id": "inbox",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 4,
+   "quality": 3,
+   "broken": true
+  },
+  "better": "tailwind",
+  "why": "A has stray bullet dots beside every message row and no highlight on the open message, while B is polished: avatars, a selected-row state, unread markers, a clear toolbar and a well-built reply box."
+ },
+ "landing-opus-2026-12-04T17-36-18-524Z": {
+  "id": "landing",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both pages have every requested section, but A looks more polished: its hero has stronger hierarchy, its Pro plan stands out clearly in a dark card with a filled button, and its secondary hero action reads as a real button, while B's 'Watch the demo' looks like plain text and its pricing buttons are all the same."
+ },
+ "dashboard-opus-2026-12-04T17-46-12-857Z": {
+  "id": "dashboard",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both have every requested part, but B looks more finished: it has sidebar icons, right-aligned order totals, a channel list that shows percentages, and a tidier header, while A's Export button wraps onto two lines and its status tags have an odd double outline."
+ },
+ "kanban-sonnet-2026-12-04T17-32-47-838Z": {
+  "id": "kanban",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "A uses the full width, shows each assignee's name next to a coloured avatar, and colour-codes its tags, while B leaves an empty gap on the right, shows only initials and uses plain grey tags."
+ },
+ "inbox-sonnet-2026-12-04T17-44-52-169Z": {
+  "id": "inbox",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 1,
+   "quality": 1,
+   "broken": true
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "minihtml",
+  "why": "A shows every part that was asked for: a folder sidebar with counts, a search box above the message list, and the open message with a reply box. In B the folders, the messages and the open message never showed up, leaving only the sidebar frame, a search box and empty panes."
+ },
+ "music-opus-2026-12-04T17-46-23-063Z": {
+  "id": "music",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "minihtml",
+  "why": "Both pages have everything the request asks for, but A's progress bar sits mid-track and its glyph controls stay neat, while B has a nearly empty progress bar, lists the playing track in its own up-next queue, and leaves large empty space around a small player area."
+ },
+ "music-opus-2026-12-04T17-36-25-650Z": {
+  "id": "music",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both pages have everything the request asks for, but A's controls are cleaner, consistent icons and its queue is more polished, while B uses tiny mismatched glyph controls and a volume emoji that look less finished."
+ },
+ "kanban-opus-2026-12-04T17-32-47-837Z": {
+  "id": "kanban",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 4,
+   "quality": 3,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "B has clearer coloured tags, named assignees, struck-through Done cards and a tidy 'Add a card' button in each column, while A shows add-card form fields in every column all the time and its header says 11 cards when only 10 are shown (B's stacked header avatars hide some initials, a small flaw)."
+ },
+ "kanban-opus-2026-12-04T17-45-33-937Z": {
+  "id": "kanban",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 4,
+   "quality": 3,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "B has colour-coded tags, named assignees, a progress bar and evenly sized columns with clear add-card buttons, while A looks plainer, leaves a gap at the right edge and claims '10 cards' when it shows 9."
+ },
+ "landing-opus-2026-12-04T17-46-03-677Z": {
+  "id": "landing",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 3,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "A is more polished: its pricing cards have clear outlined buttons and a featured Pro plan, while B's hero badge sits off-centre and its secondary hero and pricing buttons show as plain text with no button styling."
+ },
+ "landing-sonnet-2026-12-04T17-44-52-162Z": {
+  "id": "landing",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both pages have every requested section, but B looks more like a finished product: it adds a product preview in the hero, uses proper icons on the feature cards, has a monthly/yearly pricing toggle, and ends with a fuller footer, while A's small glyph icons and thin footer look plainer."
+ },
+ "dashboard-opus-2026-12-04T17-35-37-168Z": {
+  "id": "dashboard",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both include every requested part cleanly, but B looks more like a finished product: green and red up/down markers on the KPI changes, real dates on the chart's axis with the current week highlighted, percentage shares for each channel, and a fuller orders table, though its emoji nav icons look a little cheap."
+ },
+ "music-sonnet-2026-12-04T17-45-39-683Z": {
+  "id": "music",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 3,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "B looks more finished as a product: its queue rows are tidy with thumbnails and the icons are clean, while A's queue is too narrow, so track titles wrap over several lines and its control glyphs are tiny, though B leaves a large empty area under its player card."
+ },
+ "inbox-opus-2026-12-04T17-45-35-266Z": {
+  "id": "inbox",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": true
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 3,
+   "broken": true
+  },
+  "better": "tailwind",
+  "why": "Both have every requested part, and B looks more like a real product (a clear selected message, count badges, an action toolbar), but its reply box is cut off at the bottom, which hides the Send button. A shows stray list bullets beside every message and doesn't mark which message is open."
+ }
+}

@@ -1,0 +1,30 @@
+article.container.maxw640px.mx-auto.py12
+  span.accent.bold.uppercase.sm.wide Design
+  h1.4xl.bold.mt2.mb6 The Quiet Case for Slower Interfaces
+  .row.gap3.middle.mb6
+    img.circle.size10@/avatar.jpg Author avatar
+    .col
+      span.semibold Bethany Min
+      span.sm.muted September 22, 2026
+  .row.gap2.mb8
+    span.chip UX
+    span.chip Product
+    span.chip Essay
+  p.lg.mb4
+    | Good software used to feel unhurried, giving people time to notice what
+    | was actually happening on screen. **Somewhere along the way, speed
+    | became the only metric that mattered,** and we forgot to ask whether
+    | faster was always better.
+  p.lg.mb4
+    | Consider the humble loading spinner, once a small courtesy that told
+    | users something was happening. Today it often vanishes before anyone
+    | can register it, replaced by instant transitions that hide the seams
+    | of a system working hard underneath. For more on this idea, see
+    | [this piece on perceived performance](/perceived-performance).
+  blockquote.border-l4.border-gray3.pl6.py2.my8.italic.xl.muted
+    | "Speed is not the same as respect. Sometimes the fastest interface is
+    | the one that gives you a moment to breathe."
+  p.lg
+    | The paragraphs that follow will look at three products that chose
+    | restraint over raw velocity, and what that choice cost them in the
+    | short term and earned them in the long run.

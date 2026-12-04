@@ -1,0 +1,18 @@
+.container.maxw640px.mx-auto.py10
+  span.chip.accent.sm.uppercase.bold Product Design
+  h1.4xl.bold.mt3 Designing for Clarity in Complex Systems
+  .row.gap3.mt6
+    img.circle.size44@/avatar.jpg Author avatar
+    .col
+      span.semibold Brianna Min
+      span.sm.muted September 22, 2026
+  .row.gap2.mt4
+    span.chip.sm design
+    span.chip.sm systems
+    span.chip.sm ux
+  .col.gap4.mt8.prose
+    p Complex software often fails not because of missing features but because of accumulated ambiguity. Every additional option, panel, or setting adds a small tax on the user's attention, and over time those small taxes compound into confusion. **The goal of good design is not to add more, but to remove what does not need to be there.** Understanding this distinction changes how teams prioritize their roadmaps.
+    p A useful way to think about clarity is to imagine explaining the interface to someone over the phone, with no screen to point at. If a feature cannot be described simply, it is often a sign that the underlying model is too complicated. Teams at [Basecamp](https://basecamp.com) have written extensively about this approach, and their products reflect a bias toward fewer, better-considered decisions rather than exhaustive configurability.
+    blockquote.border-l4.pl4.italic.lg.muted.my2
+      | "Simplicity is not the absence of complexity, it is the mastery of it."
+    p The third and final piece of this puzzle is consistency. Once a system establishes a pattern, whether it is a button placement, a color meaning, or a workflow, breaking that pattern anywhere else erodes trust invisibly. Users may not consciously notice the inconsistency, but they will feel that the product is somehow harder to use than it should be, and that feeling is often impossible to debug without stepping back and auditing the whole system at once.

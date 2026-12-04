@@ -1,0 +1,39 @@
+.container.py10
+  table.w-full
+    thead
+      tr
+        th.text-left.p4 Feature
+        th.text-center.p4 Starter
+        th.text-center.p4.bg-blue1.round-lg Pro
+        th.text-center.p4 Enterprise
+    tbody
+      tr.bt
+        td.p4 Projects
+        td.text-center.p4 3
+        td.text-center.p4.bg-blue1 20
+        td.text-center.p4 Unlimited
+      tr.bt
+        td.p4 Storage
+        td.text-center.p4 5 GB
+        td.text-center.p4.bg-blue1 100 GB
+        td.text-center.p4 1 TB
+      tr.bt
+        td.p4 Custom domains
+        td.text-center.p4.muted –
+        td.text-center.p4.bg-blue1 ✓
+        td.text-center.p4 ✓
+      tr.bt
+        td.p4 SSO
+        td.text-center.p4.muted –
+        td.text-center.p4.bg-blue1.muted –
+        td.text-center.p4 ✓
+      tr.bt
+        td.p4 Audit log
+        td.text-center.p4.muted –
+        td.text-center.p4.bg-blue1.muted –
+        td.text-center.p4 ✓
+      tr.bt.bb
+        td.p4 Priority support
+        td.text-center.p4.muted –
+        td.text-center.p4.bg-blue1 ✓
+        td.text-center.p4 ✓

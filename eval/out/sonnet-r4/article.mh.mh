@@ -1,0 +1,24 @@
+article.container.maxw640px.mx-auto.py8
+  span.chip.accent.uppercase.xs.bold Design
+
+  h1.4xl.bold.mt3 The Quiet Return of Handmade Interfaces
+
+  .row.gap3.mt4
+    img.circle.size48px@/avatar.jpg Author avatar
+    .col
+      span.semibold.sm Brenda Min
+      span.muted.xs September 22, 2026
+
+  .row.gap2.mt4
+    span.chip.sm UX
+    span.chip.sm Craft
+    span.chip.sm Slow Design
+
+  .col.gap4.mt6.lg.relaxed
+    p There is a growing appreciation for interfaces that feel considered rather than assembled. **Every pixel starts to matter again when speed is no longer the only goal.** Designers are slowing down, and it shows in the details.
+    p This shift isn't nostalgia — it's a response to years of templated sameness. Teams are rediscovering the value of restraint, and many are turning to resources like [this essay on craft](https://example.com/craft) for guidance on how to think about the problem differently.
+
+    blockquote.border-l4.pl4.italic.lg.muted.my2
+      | "Good design is invisible until you try to imitate it without understanding it."
+
+    p The result is a quieter, more confident kind of interface — one where nothing shouts, but everything holds together. It's a small rebellion against the noise, and it's working.

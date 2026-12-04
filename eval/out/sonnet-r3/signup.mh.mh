@@ -1,0 +1,22 @@
+.scrim
+  .card.col.gap4.w400px.p6[style]{position: relative}
+    button.ghost.circle.size8.row.center[style]{position: absolute; top: 16px; right: 16px}@# ×
+    .col.gap1
+      h2.xl.bold Create your account
+      p.sm.muted Sign up in seconds to get started.
+    .col.gap3
+      .col.gap1
+        label.sm.medium[for=name] Name
+        input.field#name[type=text placeholder="Jane Doe"]
+      .col.gap1
+        label.sm.medium[for=email] Email
+        input.field#email[type=email placeholder="jane@example.com"]
+      .col.gap1
+        label.sm.medium[for=password] Password
+        input.field#password[type=password placeholder="At least 8 characters"]
+      label.row.gap2.sm[for=terms]
+        input#terms[type=checkbox]
+        span I agree to the **[Terms of Service](/terms)**
+      button.primary.full Sign up
+    p.sm.muted.text-center
+      | Already have an account? [Log in](/login)

@@ -1,0 +1,31 @@
+.container.maxw640px.py8
+  h1.xl.bold.mb6 Account Settings
+  .tabs
+    .row.gap2
+      button.selected:accent Profile
+      button Security
+      button Billing
+    .col.gap4
+      h2.lg.bold Profile settings
+      .field
+        label[for=name] Name
+        input.field#name[value=""]
+      .field
+        label[for=email] Email
+        input.field#email[type=email value=""]
+    .col.gap4
+      h2.lg.bold Security settings
+      .field
+        label[for=password] Password
+        input.field#password[type=password]
+      .field
+        label[for=confirm] Confirm password
+        input.field#confirm[type=password]
+    .col.gap4
+      h2.lg.bold Billing settings
+      .field
+        label[for=card] Card number
+        input.field#card[placeholder="1234 5678 9012 3456"]
+      .field
+        label[for=zip] Billing zip code
+        input.field#zip

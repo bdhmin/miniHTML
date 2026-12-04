@@ -1,0 +1,22 @@
+.card.col.gap6.maxw640px.mx-auto
+  .row.gap4.middle
+    .circle.size20.bg-gray2
+    button.btn Change photo
+  .col.gap1
+    label.sm.muted[for=fullname] Full name
+    input.field#fullname[value="Brian Min"]
+  .col.gap1
+    label.sm.muted[for=email] Email
+    input.field#email[type=email value=ada@example.com]
+  .col.gap1
+    label.sm.muted[for=bio] Bio
+    textarea.field#bio[rows=4] Tell us a bit about yourself
+  .col.gap1
+    label.sm.muted[for=timezone] Timezone
+    select.field#timezone
+      option Pacific Time (US & Canada)
+      option Eastern Time (US & Canada)
+      option Coordinated Universal Time (UTC)
+  .row.gap3.end
+    button.btn.ghost Cancel
+    button.btn.primary Save changes

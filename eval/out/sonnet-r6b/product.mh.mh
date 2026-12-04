@@ -1,0 +1,14 @@
+card stack3 maxw360px mx-auto clip p0
+  img full h200px {object-fit: cover} @https://picsum.photos/seed/shoe/480/320 Trail Runner 2 running shoe
+  stack3 p4
+    ## Trail Runner 2
+    row2
+      span warn lg {letter-spacing: 2px} aria-label="4.5 out of 5 stars" ★★★★½
+      hint 4.5 · 128 reviews
+    row2
+      span bold 2xl $89
+      span muted sm {text-decoration: line-through} $120
+    row2
+      chip "Size 9"
+      chip "Size 10"
+    primary full Add to cart

@@ -1,0 +1,28 @@
+section.col.gap8.py16.px4.container
+  .col.gap2.text-center
+    h2.3xl.bold Frequently Asked Questions
+    p.muted.lg Everything you need to know, answered.
+
+  .col.gap3.maxw640px.mx-auto.full
+    details.card.p4
+      summary.semibold.pointer How do I create an account?
+      p.muted.sm.mt2 Click the "Sign up" button in the top right corner, enter your email and password, then verify your email address to get started.
+
+    details.card.p4
+      summary.semibold.pointer What payment methods do you accept?
+      p.muted.sm.mt2 We accept all major credit cards, PayPal, and bank transfers for annual plans. All payments are processed securely.
+
+    details.card.p4
+      summary.semibold.pointer Can I cancel my subscription anytime?
+      p.muted.sm.mt2 Yes, you can cancel at any time from your account settings. You'll retain access until the end of your billing period.
+
+    details.card.p4
+      summary.semibold.pointer Is there a free trial available?
+      p.muted.sm.mt2 We offer a 14-day free trial on all plans, no credit card required. You can upgrade or cancel before the trial ends.
+
+    details.card.p4
+      summary.semibold.pointer How do I contact support?
+      p.muted.sm.mt2 Our support team is available via live chat and email 24/7. You can also check our help center for common questions.
+
+  p.text-center.muted.sm
+    - Still have questions? **[Contact us](mailto:ada@example.com)** and we'll get back to you shortly.

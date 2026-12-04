@@ -1,0 +1,19 @@
+article stack6 maxw640px mx-auto px6 py10
+  header stack4
+    span uppercase xs bold wide accent Engineering
+    # 5xl tight Designing interfaces that age well
+    row3
+      avatar size40px bg-blue1 MR
+      stack0
+        semibold sm Maya Rodriguez
+        hint December 3, 2026 · 6 min read
+    row2 wrap
+      chip Design
+      chip Frontend
+      chip Craft
+  div stack4 relaxed
+    p Every interface starts out clean. The first release has a handful of components, a tidy palette, and a spacing scale everyone remembers. Then the product grows, deadlines arrive, and small exceptions begin to pile up in the corners of the codebase.
+    p The teams that avoid this drift are not necessarily more disciplined. **They make the right thing the easy thing, so that following the system takes less effort than working around it.** That is a design problem as much as an engineering one, and it deserves the same care.
+    blockquote.pullquote my4 pl6 border-l-4 xl medium italic ink {border-left: 4px solid var(--accent, #2563eb); margin-left: 0}
+      | "A good system is not the one with the most options. It is the one where the defaults are almost always right."
+    p If you want to see these ideas applied, the [design tokens guide](/docs/tokens) walks through a small setup that has held up for years. Start with names that describe purpose rather than appearance, and the rest tends to follow.

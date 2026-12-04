@@ -1,0 +1,77 @@
+! Routing — Docs
+=Side
+  @#$2 block px3 py1 round sm muted hover:ink hover:bg-gray1 $1
+
+header sticky top0 z10 between px4 md:px6 py3 bb bg-white/90 {backdrop-filter: blur(8px)}
+  row6
+    @/ row2 bold
+      span size20px round bg-accent
+      | Atlas
+    nav hidden sm:row4 sm muted
+      @/docs ink medium Docs
+      @/api API
+      @/blog Blog
+  row3
+    input:search hidden md:block w220px sm [filters=#toc] Search docs
+    @/github ghost sm GitHub
+flex gap10 px4 md:px8 py10 maxw1200px mx-auto
+  aside hidden md:stack6 w200px shrink0 sticky top80px {align-self: start}
+    stack1
+      xs uppercase wide faint semibold px3 Getting started
+      ul#toc col
+        Side Installation | install
+        Side Your first app | first
+        Side Project layout | layout
+    stack1
+      xs uppercase wide faint semibold px3 Guides
+      ul col
+        Side Routing | routing
+        Side Data loading | data
+        Side Forms | forms
+        Side Deploying | deploy
+  article grow minw0 stack5 maxw720px
+    row2 sm faint
+      @/docs Docs
+      | ›
+      @/docs/guides Guides
+      | ›
+      span ink Routing
+    stack3
+      # 4xl tight Routing
+      xl muted Each file in `app/` is a route. Folders nest, and a file named `[id]` matches any segment.
+    h2#files mt4 Files become routes
+    p A request for `/blog/hello` looks for these files, in order, and renders the first that exists:
+    scroll
+      table sm
+        thead bg-sunk
+          - File | Matches
+        tbody
+          - `app/blog/hello.tsx` | only `/blog/hello`
+          - `app/blog/[slug].tsx` | any `/blog/…`
+          - `app/[...all].tsx` | everything else
+    h2#params mt4 Reading parameters
+    p The matched segment arrives as a prop. Its name is the file's name without the brackets.
+    pre mono sm p4 round-lg bg-gray9 gray1 scroll
+      // app/blog/[slug].tsx
+      export default function Post({ params }) {
+        return renderPost(params.slug);
+      }
+    row3 top p4 round-lg bg-amber0 border border-amber2 sm
+      span amber7 bold !
+      stack1
+        semibold amber8 Brackets are part of the name
+        span amber8 Quote the path in your shell: `touch "app/[slug].tsx"`, or zsh will try to expand it.
+    h2#nested mt4 Nested layouts
+    p A `layout.tsx` wraps every route beside and below it. Layouts keep their state when you move between the pages they wrap.
+    grid sm:cols2 gap3 mt8 pt6 bt
+      @/docs/layout stack0 p4 border round-lg hover:border-accent ease
+        hint ← Previous
+        medium Project layout
+      @/docs/data stack0 p4 border round-lg hover:border-accent ease right
+        hint Next →
+        medium Data loading
+  aside hidden xl:stack2 w180px shrink0 sticky top80px sm {align-self: start}
+    xs uppercase wide faint semibold On this page
+    @#files muted hover:ink Files become routes
+    @#params muted hover:ink Reading parameters
+    @#nested muted hover:ink Nested layouts

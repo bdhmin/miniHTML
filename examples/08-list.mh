@@ -1,0 +1,7 @@
+ul stack2
+  li*4 row3 p3 round hover:bg-gray1 ease
+    avatar size32px bg-blue1 blue bold $
+    grow
+      medium Task $
+      hint Due in $ days
+    chip Open

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MiniHTML race</title>
+<style>
+  :root {
+    --paper: #f5f3ee; --card: #fff; --ink: #1b1a17; --muted: #6f6a60; --line: #e2ddd2;
+    --mini: #b4612a; --mini-soft: #f6e6d9; --tw: #4f6d8a; --tw-soft: #e3eaf1;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display: grid; grid-template-rows: auto 1fr auto; height: 100vh; padding: 1.4vw 1.9vw 1.2vw; gap: 1vw; overflow: hidden; }
+  header { display: flex; align-items: baseline; gap: 24px; }
+  .brief { font-size: 1.75vw; line-height: 1.25; font-weight: 500; flex: 1; text-wrap: balance; }
+  .brief::before { content: "Prompt: "; color: var(--muted); font-weight: 400; }
+  .same { font-size: 1.25vw; color: var(--muted); white-space: nowrap; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5vw; min-height: 0; }
+  .side { display: grid; grid-template-rows: auto 1fr 7.5vw; gap: .6vw; min-height: 0; }
+  .head { display: flex; align-items: center; gap: 1vw; }
+  .dot { width: 1vw; height: 1vw; border-radius: 50%; background: var(--c); }
+  .who { display: grid; gap: .35vw; }
+  .name { font-size: 2.4vw; font-weight: 750; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+  .name small { font-size: 1.3vw; font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .badge { margin-left: auto; white-space: nowrap; }
+  .clock { white-space: nowrap; font: 700 3.9vw/1 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
+  .side.done .clock { color: var(--c); }
+  .tok { font: 500 1.3vw/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .view { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: .8vw; overflow: hidden; }
+  .view iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #fff; }
+  .code { margin: 0; background: #1c1b19; color: #d9d4c7; border-radius: .7vw; padding: .5vw .8vw; font: .7vw/1.45 var(--mono); overflow: hidden; white-space: pre; display: flex; flex-direction: column; justify-content: flex-end; }
+  .side.done .view { box-shadow: 0 0 0 .25vw var(--c); }
+  .badge { background: var(--c); color: #fff; font-weight: 750; font-size: 1.9vw; padding: .3vw 1vw; border-radius: 999px; opacity: 0; transform: scale(.8); transition: opacity .2s ease, transform .2s ease; }
+  .side.done .badge { opacity: 1; transform: none; }
+  .mini { --c: var(--mini); }
+  .tw { --c: var(--tw); }
+  footer { display: flex; align-items: baseline; justify-content: center; gap: 2.4vw; font-size: 1.6vw; min-height: 3.6vw; }
+  footer b { font-size: 3.4vw; letter-spacing: -.02em; }
+  footer .k { color: var(--muted); font-size: 1.6vw; }
+  .intro { position: fixed; inset: 0; display: grid; place-content: center; gap: 18px; text-align: center; background: rgb(245 243 238 / .94); transition: opacity .5s ease; z-index: 5; }
+  .intro b { font-size: 4.4vw; letter-spacing: -.02em; }
+  .intro span { font-size: 2.1vw; color: var(--muted); }
+  .intro .l { color: var(--tw); font-weight: 600; } .intro .r { color: var(--mini); font-weight: 600; }
+  .intro.gone { opacity: 0; pointer-events: none; }
+  footer .wait { color: var(--ink); font-size: 2vw; font-weight: 600; }
+  footer:empty::before { content: "MiniHTML is HTML spelled for the tokenizer. It compiles to plain HTML and CSS."; color: var(--muted); font-size: 1.5vw; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brief" id="brief">…</div>
+  <div class="same" id="same">Same prompt · same model</div>
+</header>
+<main>
+  <section class="side tw" id="tw">
+    <div class="head"><span class="dot"></span><span class="who"><span class="name">HTML + Tailwind</span><span class="tok" data-tok>0 tokens</span></span><span class="badge" data-badge>Done</span><span class="clock" data-clock>0.0 s</span></div>
+    <div class="view"><iframe data-frame title="HTML + Tailwind page"></iframe></div>
+    <pre class="code" data-code></pre>
+  </section>
+  <section class="side mini" id="mh">
+    <div class="head"><span class="dot"></span><span class="who"><span class="name">MiniHTML <small>→ HTML</small></span><span class="tok" data-tok>0 tokens</span></span><span class="badge" data-badge>Done</span><span class="clock" data-clock>0.0 s</span></div>
+    <div class="view"><iframe data-frame title="MiniHTML page"></iframe></div>
+    <pre class="code" data-code></pre>
+  </section>
+</main>
+<footer id="foot"></footer>
+<div class="intro gone" id="intro"><b>Same prompt. Same model. Real time.</b><span><span class="l">Left</span> writes HTML + Tailwind. <span class="r">Right</span> writes MiniHTML.</span></div>
+<script src="/minihtml.js"></script>
+<script>
+const MH = window.MiniHTML;
+const q = new URLSearchParams(location.search);
+const isReplay = !!q.get('replay') && (+(q.get('speed') || 1) === 1);
+const PAGE_W = 1280;                      // pages lay out at desktop width, then scale to fit
+const sides = {};
+for (const [key, id] of [['tailwind', 'tw'], ['minihtml', 'mh']]) {
+  const el = document.getElementById(id);
+  sides[key] = { el, key, text: '', shown: '', t: 0, done: false, tokens: null,
+    frame: el.querySelector('[data-frame]'), code: el.querySelector('[data-code]'),
+    clock: el.querySelector('[data-clock]'), tok: el.querySelector('[data-tok]'), badge: el.querySelector('[data-badge]') };
+}
+function fit() {
+  for (const s of Object.values(sides)) {
+    const box = s.frame.parentElement.getBoundingClientRect();
+    const k = box.width / PAGE_W;
+    s.frame.style.width = PAGE_W + 'px';
+    s.frame.style.height = box.height / k + 'px';
+    s.frame.style.transform = `scale(${k})`;
+  }
+}
+addEventListener('resize', fit);
+
+// a fence a model adds despite being asked not to
+const unfence = t => t.replace(/^\s*```[a-z]*\n/, '').replace(/\n```\s*$/, '');
+
+// HTML + Tailwind: the browser parses a stream on its own, so each delta is
+// written into the open document as it arrives.
+let twOpen = false, twHeld = '';
+function twWrite(chunk, end) {
+  const s = sides.tailwind;
+  const doc = s.frame.contentDocument;
+  if (!twOpen) { doc.open(); twOpen = true; }
+  twHeld += chunk;
+  if (!end && twHeld.length < 12 && /^\s*`*[a-z]*$/.test(twHeld)) return;   // wait out a possible fence
+  let out = twHeld; twHeld = '';
+  if (!s.started) { out = out.replace(/^\s*```[a-z]*\n/, ''); s.started = true; }
+  if (end) out = out.replace(/\n?```\s*$/, '');
+  doc.write(out);
+  if (end) doc.close();
+}
+
+// MiniHTML: a line is a finished element once the next line arrives, so the
+// page is compiled again at every newline and drawn.
+function mhDraw(end) {
+  const s = sides.minihtml;
+  const src = unfence(end ? s.text : s.text.slice(0, s.text.lastIndexOf('\n') + 1));
+  if (!end && src === s.shown) return;
+  s.shown = src;
+  let html;
+  try { html = MH.compile(src).html; } catch { return; }
+  const doc = s.frame.contentDocument;
+  if (end) { doc.open(); doc.write(html); doc.close(); return; }      // scripts run once, on the whole page
+  const body = /<body[^>]*>([\s\S]*)<\/body>/.exec(html)?.[1] ?? html;
+  const css = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('\n');
+  if (!doc.getElementById('mh-css')) { doc.open(); doc.write('<!doctype html><html><head><meta charset="utf-8"><style id="mh-css"></style></head><body></body></html>'); doc.close(); }
+  doc.getElementById('mh-css').textContent = css;
+  doc.body.innerHTML = body.replace(/<script[\s\S]*?<\/script>/g, '');
+}
+
+const fmt = ms => (ms / 1000).toFixed(1) + ' s';
+// Live, the count is o200k's estimate scaled to Claude's tokenizer (about 1.5×
+// on markup). A replay knows each side's exact total, so its count runs up to
+// that total in step with the text.
+const exact = {};
+const est = (s) => exact[s.key] ? Math.round(exact[s.key].tokens * s.text.length / exact[s.key].chars) : Math.round(MH.countTokens(s.text) * 1.5);
+function showCode(s) {
+  const lines = s.text.split('\n');
+  s.code.textContent = lines.slice(-12).join('\n');
+}
+
+function onEvent(e) {
+  if (e.type === 'start') { document.getElementById('brief').textContent = e.prompt; return; }
+  const s = sides[e.side];
+  if (!s) return;
+  if (e.type === 'delta') {
+    s.text += e.text; s.t = e.t;
+    if (s.key === 'tailwind') twWrite(e.text, false); else mhDraw(false);
+    showCode(s);
+    s.tok.textContent = est(s).toLocaleString() + ' tokens';
+  }
+  if (e.type === 'done') {
+    s.done = true; s.t = e.t; s.tokens = e.outputTokens;
+    if (s.key === 'tailwind') twWrite('', true); else mhDraw(true);
+    s.el.classList.add('done');
+    s.clock.textContent = fmt(e.t);
+    s.tok.textContent = e.outputTokens.toLocaleString() + ' tokens';
+    if (e.model) document.getElementById('same').textContent = 'Same prompt · ' + modelName(e.model) + (isReplay ? ' · real time' : '');
+    if (sides.tailwind.done && sides.minihtml.done) finish();
+    else document.getElementById('foot').innerHTML = `<span class="wait">${s.key === 'minihtml' ? 'MiniHTML' : 'HTML + Tailwind'} is done. ${s.key === 'minihtml' ? 'HTML + Tailwind' : 'MiniHTML'} is still writing…</span>`;
+  }
+}
+const modelName = id => id.replace(/^claude-/, 'Claude ').replace(/-(\d+)-(\d+)$/, ' $1.$2').replace(/(opus|sonnet|haiku|fable)/, w => w[0].toUpperCase() + w.slice(1));
+function finish() {
+  const tw = sides.tailwind, mh = sides.minihtml;
+  document.getElementById('foot').innerHTML =
+    `<span><b>${(tw.tokens / mh.tokens).toFixed(1)}×</b> <span class="k">fewer tokens</span></span>` +
+    `<span><b>${(tw.t / mh.t).toFixed(1)}×</b> <span class="k">sooner</span></span>` +
+    `<span class="k">same model, same prompt</span>`;
+}
+
+// the clocks run until each side is done
+let t0 = null;
+function tick() {
+  if (t0 != null) for (const s of Object.values(sides)) if (!s.done) s.clock.textContent = fmt(performance.now() - t0);
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+async function replay(file, speed = 1) {
+  const run = await (await fetch('/runs/' + encodeURIComponent(file))).json();
+  document.getElementById('brief').textContent = run.prompt;
+  for (const k of ['tailwind', 'minihtml']) exact[k] = { tokens: run[k].outputTokens, chars: run[k].text.length };
+  document.getElementById('same').textContent = 'Same prompt · ' + modelName(run.model) + ' · real time';
+  if (q.get('intro')) document.getElementById('intro').classList.remove('gone');
+  await new Promise(r => setTimeout(r, +(q.get('lead') || 1200)));
+  document.getElementById('intro').classList.add('gone');
+  t0 = performance.now();
+  for (const e of run.events) {
+    const wait = e.t / speed - (performance.now() - t0);
+    if (wait > 0) await new Promise(r => setTimeout(r, wait));
+    onEvent(e);
+  }
+  window.raceDone = true;
+}
+function live(prompt, model) {
+  const src = new EventSource(`/run?prompt=${encodeURIComponent(prompt)}&model=${encodeURIComponent(model)}`);
+  t0 = performance.now();
+  src.onmessage = m => {
+    const e = JSON.parse(m.data);
+    if (e.type === 'saved') { src.close(); window.raceDone = true; console.log('saved', e.file); return; }
+    if (e.type === 'error') { src.close(); document.getElementById('foot').textContent = e.message; return; }
+    onEvent(e);
+  };
+}
+fit();
+if (q.get('replay')) replay(q.get('replay'), +(q.get('speed') || 1));
+else if (q.get('prompt')) live(q.get('prompt'), q.get('model') || 'opus');
+</script>
+</body>
+</html>

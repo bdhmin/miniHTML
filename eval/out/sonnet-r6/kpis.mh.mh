@@ -1,0 +1,11 @@
+=Kpi
+  card stack2
+    hint $1
+    bold 3xl $2
+    row1 semibold sm $3
+      | $4
+grid cols2 lg:cols4 gap4
+  Kpi Revenue | $48,210 | ok | +12.5%
+  Kpi Active users | 3,904 | ok | +4.1%
+  Kpi Churn | 2.3% | ok | -0.4%
+  Kpi Avg. session | 6m 12s | danger | -8%

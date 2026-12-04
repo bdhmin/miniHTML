@@ -1,0 +1,7 @@
+nav.row.between.px6.py3.bb
+  a.bold.lg@/ Acme
+  button.ghost[toggles=#nav-links] Menu
+ul#nav-links.col.gap2.p4[hidden]
+  a@/docs Docs
+  a@/pricing Pricing
+  a@/blog Blog

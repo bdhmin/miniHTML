@@ -1,0 +1,37 @@
+.card.col.maxw480px
+  .row.between.p4.bb
+    .semibold.lg Notifications
+    a.sm.accent.pointer@# Mark all as read
+
+  .col
+    .row.gap3.p4.bb.relative
+      .circle.size10.row.center.bg-blue1.blue.bold JK
+      .col.gap1.grow
+        p.sm **Jordan Kim** commented on **Q3 Budget.xlsx**
+        span.xs.muted 2m ago
+      .circle.size8{width: 8px; height: 8px}.bg-blue.absolute{top: 18px right: 16px}
+
+    .row.gap3.p4.bb.relative
+      .circle.size10.row.center.bg-green1.green.bold AL
+      .col.gap1.grow
+        p.sm **Ana Lopez** shared **Product Roadmap.pdf** with you
+        span.xs.muted 15m ago
+      .circle.size8{width: 8px; height: 8px}.bg-blue.absolute{top: 18px right: 16px}
+
+    .row.gap3.p4.bb
+      .circle.size10.row.center.bg-purple1.purple.bold TW
+      .col.gap1.grow
+        p.sm **Tom Wu** mentioned you in **Sprint Notes.docx**
+        span.xs.muted 1h ago
+
+    .row.gap3.p4.bb
+      .circle.size10.row.center.bg-orange1.orange.bold SP
+      .col.gap1.grow
+        p.sm **Sara Patel** approved **Design Spec.fig**
+        span.xs.muted 3h ago
+
+    .row.gap3.p4
+      .circle.size10.row.center.bg-pink1.pink.bold RB
+      .col.gap1.grow
+        p.sm **Ravi Bose** requested access to **Finance Report.xlsx**
+        span.xs.muted Yesterday

@@ -1,0 +1,26 @@
+.container.py10
+  h2.2xl.bold.text-center.mb8 Compare plans
+  .grid.cols3.gap0.card.p0.clip
+    .col.p6.border-r
+      .lg.bold.mb1 Starter
+      .muted.sm.mb4 For individuals
+      .2xl.bold.mb4 $9`/mo`
+      button.btn.ghost.full Choose Starter
+    .col.p6.bg-blue1.border-r{position: relative}
+      .chip.bg-accent.white.mb1{width: fit-content} Most popular
+      .lg.bold.mb1 Pro
+      .muted.sm.mb4 For growing teams
+      .2xl.bold.mb4 $29`/mo`
+      button.btn.primary.full Choose Pro
+    .col.p6
+      .lg.bold.mb1 Enterprise
+      .muted.sm.mb4 For large orgs
+      .2xl.bold.mb4 Custom
+      button.btn.ghost.full Contact us
+
+    - Projects | 3 | Unlimited | Unlimited
+    - Storage | 5GB | 100GB | Unlimited
+    - Custom domains | – | ✓ | ✓
+    - SSO | – | – | ✓
+    - Audit log | – | ✓ | ✓
+    - Priority support | – | ✓ | ✓

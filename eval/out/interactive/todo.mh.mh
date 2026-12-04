@@ -1,0 +1,9 @@
+form.row.gap2[adds=#list]
+  input.field.grow[name=task required] New task
+  button:submit.primary Add
+ul#list.col.gap2.mt4
+  template
+    li.row.between.gap2
+      input:checkbox[name=done] {task}
+      button.ghost[removes] Remove
+p.sm.muted.mt2[counts="#list input:not(:checked)"] {n} remaining

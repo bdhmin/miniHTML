@@ -1,0 +1,102 @@
+! December 2026
+=Day
+  stack1 p1 md:p2 minh72px md:minh104px bt br minw0
+    span sm $1
+    slot
+=Ev
+  span block xs px1 md:px2 py0 round truncate bg-$21 $27 $1
+
+flex h-screen
+  aside hidden lg:stack6 w240px shrink0 p6 br
+    primary [opens=#new] + New event
+    stack3
+      semibold sm Calendars
+      input:checkbox[checked] Work
+      input:checkbox[checked] Personal
+      input:checkbox Holidays
+  main grow minw0 col
+    between wrap gap3 px4 md:px6 py3 bb
+      row3
+        # xl md:2xl nowrap December 2026
+        row1
+          ghost sm [aria-label="Previous month"] ‹
+          ghost sm [aria-label="Next month"] ›
+        button sm Today
+      row2
+        div.tabs p1 round bg-gray1 sm
+          div row1
+            button ghost sm selected:bg-white selected:shadow-sm [aria-selected=true] Month
+            button ghost sm selected:bg-white selected:shadow-sm Week
+            button ghost sm selected:bg-white selected:shadow-sm Day
+        primary sm lg:hidden [opens=#new] + New
+    grid cols7 bl xs md:sm muted text-center py1
+      - Mon
+      - Tue
+      - Wed
+      - Thu
+      - Fri
+      - Sat
+      - Sun
+    grid cols7 grow bl bb scroll
+      Day.faint 30
+      Day 1
+      Day 2
+        Ev Standup | blue
+      Day.bg-blue0 3
+        Ev Standup | blue
+        Ev Design review | violet
+        Ev Dentist 4pm | green
+      Day 4
+        Ev Demo day | pink
+      Day 5
+      Day 6
+      Day 7
+        Ev Standup | blue
+      Day 8
+      Day 9
+        Ev Planning | violet
+      Day 10
+      Day 11
+        Ev Launch v2 | red
+      Day 12
+        Ev Climbing | green
+      Day 13
+      Day 14
+        Ev Standup | blue
+      Day 15
+      Day 16
+      Day 17
+        Ev 1:1 with Grace | amber
+      Day 18
+        Ev Last day of work | red
+      Day 19
+      Day 20
+      Day 21
+      Day 22
+      Day 23
+      Day 24
+        Ev Christmas Eve | green
+      Day 25
+      Day 26
+      Day 27
+      Day 28
+      Day 29
+      Day 30
+      Day 31
+        Ev New Year's Eve | pink
+      Day.faint 1
+      Day.faint 2
+      Day.faint 3
+dialog#new round-xl p0 shadow-xl w420px maxw95vw
+  form[method=dialog] stack4 p6
+    ## lg New event
+    input[name=title required] Title | Lunch with Ada
+    cols2 gap3
+      input:date[name=day value=2026-12-03] Day |
+      input:time[name=at value=12:00] Time |
+    select[name=cal] Calendar
+      - Work
+      - Personal
+    row2 end
+      ghost [closes] Cancel
+      primary [closes] Save

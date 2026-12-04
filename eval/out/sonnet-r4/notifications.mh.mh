@@ -1,0 +1,20 @@
+=Notification
+  .row.gap3.p3.hover:bg-gray1
+    .circle.size40px.row.center.bg-$3.white.bold $1
+    .row.grow.gap2.between
+      .col.gap1
+        p.sm **$2** on **$4**
+        span.xs.muted $5
+      div
+        span.circle.size8px.bg-blue5[$6]
+
+.card.maxw480px.mx-auto
+  .row.between.p4.bb
+    h3.bold Notifications
+    a.sm.accent.pointer@# Mark all as read
+  .col
+    Notification JD | Jamie Diaz commented | blue4 | Q3 Budget.xlsx | 2m ago | true
+    Notification AK | Alex Kim shared | purple4 | Design Spec.pdf | 15m ago | true
+    Notification MT | Maria Torres mentioned you in | green4 | Sprint Notes.docx | 1h ago | false
+    Notification SP | Sam Patel approved | orange4 | Vendor Contract.pdf | 3h ago | false
+    Notification RL | Rachel Lee replied to your comment on | pink4 | Onboarding Guide.pdf | 1d ago | false

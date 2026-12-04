@@ -1,0 +1,37 @@
+.row.h-screen
+  aside.col.gap1.p4.w240px.bb.bg-surface.border
+    .row.gap2.items-center.px2.py3.mb2
+      .size32.round-lg.bg-accent.row.center.white.bold L
+      .lg.bold Logo
+
+    a.row.gap3.p3.round.ink.pointer.hover:bg-gray1[href=#]
+      | 🏠
+      | Home
+    a.row.gap3.p3.round.bold.white.bg-accent.pointer[href=#]
+      | 📊
+      | Dashboard
+    a.row.gap3.p3.round.ink.pointer.hover:bg-gray1[href=#]
+      | 📁
+      | Projects
+    a.row.gap3.p3.round.ink.pointer.hover:bg-gray1[href=#]
+      | 💬
+      | Messages
+    a.row.gap3.p3.round.ink.pointer.hover:bg-gray1[href=#]
+      | 📅
+      | Calendar
+    a.row.gap3.p3.round.ink.pointer.hover:bg-gray1[href=#]
+      | ⚙️
+      | Settings
+
+  .col.flex
+    .row.between.px6.py3.bb.bg-surface
+      .row.gap2.bg-sunk.round.px3.py2.w320px
+        | 🔍
+        input.grow[placeholder="Search..." type=text]{border: none; background: transparent; outline: none}
+      .circle.size36.bg-blue1.row.center.bold.blue5 BM
+
+    .col.center.flex.gap4.p8
+      .size120.round-lg.bg-sunk.row.center.faint.4xl 🖼️
+      h2.xl.bold No projects yet
+      p.muted.text-center.maxw400px Get started by creating your first project. It only takes a minute to set up.
+      button.primary.mt2 + Create Project

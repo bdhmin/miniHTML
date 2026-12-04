@@ -1,0 +1,39 @@
+script
+  window.cartItems = {coffee: {name: "Coffee", price: 4, qty: 1}, bagel: {name: "Bagel", price: 3, qty: 1}}
+  function updateCart() {
+    for (const id in window.cartItems) {
+      const item = window.cartItems[id]
+      $(`#${id}-qty`).textContent = item.qty
+    }
+    const total = Object.values(window.cartItems).reduce((sum, i) => sum + i.price * i.qty, 0)
+    $('#cart-total').textContent = total
+  }
+  on('.qty-minus', 'click', (e) => {
+    const id = e.target.dataset.id
+    if (window.cartItems[id].qty > 0) window.cartItems[id].qty--
+    updateCart()
+  })
+  on('.qty-plus', 'click', (e) => {
+    const id = e.target.dataset.id
+    window.cartItems[e.target.dataset.id].qty++
+    updateCart()
+  })
+
+.card.col.gap4.maxw480px.p6
+  h2.lg.bold Shopping Cart
+  .col.gap3
+    .row.between
+      span Coffee — $4
+      .row.gap2.center
+        button.ghost.circle.size32px.qty-minus[data-id=coffee] −
+        span#coffee-qty.mono 1
+        button.ghost.circle.size32px.qty-plus[data-id=coffee] +
+    .row.between
+      span Bagel — $3
+      .row.gap2.center
+        button.ghost.circle.size32px.qty-minus[data-id=bagel] −
+        span#bagel-qty.mono 1
+        button.ghost.circle.size32px.qty-plus[data-id=bagel] +
+  .bt.pt4.row.between.bold
+    span Total
+    span $#cart-total 4

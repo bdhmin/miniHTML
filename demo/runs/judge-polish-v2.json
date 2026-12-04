@@ -1,0 +1,242 @@
+{
+ "dashboard-opus-2026-12-04T17-56-58-982Z": {
+  "id": "dashboard",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both have everything the request asks for, but B looks more finished: it right-aligns the totals, adds an items column and a header strip on the table, and uses a distinct colour for each channel, while A's order numbers sit in a mismatched monospace font and its table and chart are plainer."
+ },
+ "dashboard-opus-2026-12-04T17-55-50-701Z": {
+  "id": "dashboard",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 3,
+   "quality": 3,
+   "broken": true
+  },
+  "better": "tailwind",
+  "why": "In A the revenue chart is empty: its bars never drew, so only the labels show, while B has every requested part working, including a full bar chart and coloured status tags."
+ },
+ "inbox-opus-2026-12-04T17-56-16-560Z": {
+  "id": "inbox",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 4,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "A is richer and more polished, but its reply box is cut off below the fold. B shows every requested part on one screen, including a reply box you can see and use."
+ },
+ "kanban-opus-2026-12-04T17-55-50-703Z": {
+  "id": "kanban",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 4,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "A shows each assignee by full name, colours its tags, has even full-width columns and clear 'Add a card' buttons, while B shows assignees only as initials, makes every tag the same grey, leaves empty space to the right of its columns, and squeezes its add-card inputs."
+ },
+ "music-opus-2026-12-04T17-55-50-712Z": {
+  "id": "music",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both have everything the request asks for, but A's dark layout is more polished and puts the art beside the track info well; B is clean but plainer, and its queue card leaves a lot of empty space at the bottom."
+ },
+ "inbox-sonnet-2026-12-04T17-57-34-343Z": {
+  "id": "inbox",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 3,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "minihtml",
+  "why": "A shows an open message with a working reply box, as the request asks. B leaves the reading pane empty with 'Select a message to read', so it has no open message and no reply box."
+ },
+ "kanban-opus-2026-12-04T17-57-56-688Z": {
+  "id": "kanban",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 4,
+   "quality": 3,
+   "broken": true
+  },
+  "better": "tailwind",
+  "why": "A is complete and clean, with clear tags and named assignees on every card, while in B the first card's tag is an empty pill, the \"Initials\" fields are cut off, and the always-open add-card forms make the board look cluttered."
+ },
+ "dashboard-sonnet-2026-12-04T17-57-31-046Z": {
+  "id": "dashboard",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both include every requested part, but A is more polished: its chart has axis values, its channel rows show percentage shares and its sidebar has a strong design, while B's chart has no scale, the brand name differs between the sidebar and header (Meridian vs Northwind Goods), and its type and spacing are a little rougher."
+ },
+ "landing-opus-2026-12-04T17-56-18-737Z": {
+  "id": "landing",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 3,
+   "quality": 3,
+   "broken": true
+  },
+  "better": "tailwind",
+  "why": "A is complete and polished, but in B the Pro plan's price and feature list don't show on the dark card (likely dark text on a dark background), leaving an empty card in the pricing section."
+ },
+ "landing-opus-2026-12-04T17-58-21-230Z": {
+  "id": "landing",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both pages have every requested section and nothing is broken, but A has a stronger hero, a clearly featured Pro plan and more even spacing, while B's pricing cards leave uneven empty space at the bottom and its nav-link icons feel generic."
+ },
+ "music-opus-2026-12-04T17-57-21-403Z": {
+  "id": "music",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both have everything the request asks for, but B looks more like a real music app: its album art is labelled, the controls have a clear order of importance and the queue rows are numbered, while A leaves a large empty area under the player."
+ },
+ "landing-sonnet-2026-12-04T17-58-27-186Z": {
+  "id": "landing",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both pages have every section the request asks for, but A looks more finished: it shows a product mockup in the hero, its section headings are clearer, its pricing cards don't misalign the way B's do, and its footer is fuller."
+ },
+ "music-sonnet-2026-12-04T17-56-51-185Z": {
+  "id": "music",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 4,
+   "quality": 3,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "A is a polished, consistent player with large art, a clear progress bar, controls and a tidy queue, while B uses placeholder-style art, repeats the search label above its own placeholder, and marks 'Salt Light' as playing in the queue while 'Glass Harbor' is the track on screen."
+ },
+ "inbox-opus-2026-12-04T17-56-52-466Z": {
+  "id": "inbox",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "minihtml",
+  "why": "B looks more like a real product, with icons, a count on every folder, labels, an attachment, action buttons and a fuller reply box, though its message list has an odd empty strip on the left and the reply card runs off the bottom of the screen, while A is clean but sparse."
+ },
+ "kanban-sonnet-2026-12-04T17-56-33-596Z": {
+  "id": "kanban",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 4,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "A shows each assignee's full name next to the avatar and has a clean card layout, while B shows only initials and its search field has a double border, though A's overlapping header avatars cut off some initials."
+ }
+}

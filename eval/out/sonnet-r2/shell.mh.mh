@@ -1,0 +1,34 @@
+.flex.h-screen
+  aside.col.w240.bg-surface.bb{border-right: 1px solid #e5e7eb}
+    .row.gap2.p4
+      span.xl 🔷
+      span.bold.lg Marble
+    .col.gap1.px3
+      .row.gap3.p2.round.pointer.muted
+        span 🏠
+        span Home
+      .row.gap3.p2.round.pointer.bg-blue1.accent.medium
+        span 📊
+        span Dashboard
+      .row.gap3.p2.round.pointer.muted
+        span 📁
+        span Projects
+      .row.gap3.p2.round.pointer.muted
+        span 👥
+        span Team
+      .row.gap3.p2.round.pointer.muted
+        span 📅
+        span Calendar
+      .row.gap3.p2.round.pointer.muted
+        span ⚙️
+        span Settings
+  .col.grow
+    .row.between.px6.py3.bb
+      input.field.w320[placeholder="Search…"]
+      .circle.size36.bg-gray3.row.center.bold white A
+    .col.grow.center.gap4
+      .circle.size120.bg-sunk.row.center
+        span.4xl 🖼️
+      h2.xl.semibold No projects yet
+      p.muted.sm Create your first project to start organizing your work.
+      button.primary + New Project

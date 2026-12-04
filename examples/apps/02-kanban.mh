@@ -1,0 +1,47 @@
+! Launch board
+=Card
+  li card p3 stack2 shadow-sm hover:shadow ease
+    between top
+      medium sm $1
+      ghost xs faint px1 py0 [removes] ×
+    row2
+      chip xs $2
+      span xs faint grow $3
+      avatar size24px xs bg-blue1 blue $4
+=Column
+  section w272px shrink0 stack3 p3 round-lg bg-gray1
+    between px1
+      semibold sm $1
+      chip xs [counts="#$2 > li"] {n}
+    ul#$2 stack2
+      template
+        Card {title} | New | Just now | ME
+      slot
+    form row2 [adds=#$2]
+      input grow sm [name=title required] Add a card…
+      button:submit sm Add
+
+stack6 p4 md:p8 min-h-screen
+  between wrap gap3
+    stack1
+      # Launch v2
+      hint 8 cards · due Friday
+    row3
+      row
+        avatar size32px bg-pink1 pink border2 border-gray0 AL
+        avatar size32px bg-green1 green border2 border-gray0 -ml2 GH
+        avatar size32px bg-amber1 amber border2 border-gray0 -ml2 TB
+      primary Share
+  flex gap4 top scroll pb4
+    Column To do | todo
+      Card Write the release notes | Docs | Fri | AL
+      Card Pricing page copy | Web | Thu | GH
+      Card Record the demo | Video | Next week | TB
+    Column In progress | doing
+      Card Onboarding checklist | Product | Today | GH
+      Card Fix sync on slow networks | Bug | Today | AL
+    Column Review | review
+      Card New share dialog | Design | Wed | TB
+    Column Done | done
+      Card Dark mode | Design | Mon | AL
+      Card Export to PDF | Product | Mon | GH

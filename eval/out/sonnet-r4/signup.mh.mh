@@ -1,0 +1,21 @@
+.scrim
+  .card.col.gap4.w400px.p6[style]{position: relative}
+    button.ghost.circle.size32px[style]{position: absolute; top: 12px; right: 12px}×
+    .col.gap1
+      h2.xl.bold Create your account
+      p.sm.muted Sign up in seconds to get started.
+    .col.gap4
+      .col.gap1
+        label[for=name].sm.semibold Name
+        input#name[type=text]
+      .col.gap1
+        label[for=email].sm.semibold Email
+        input#email[type=email]
+      .col.gap1
+        label[for=password].sm.semibold Password
+        input#password[type=password]
+      label.row.gap2.sm[type=checkbox]
+        input[type=checkbox]
+        span I agree to the **[Terms of Service](/terms)**
+      button.primary.full Sign up
+    p.sm.muted.text-center Already have an account? **[Log in](/login)**

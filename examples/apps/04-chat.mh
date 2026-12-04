@@ -1,0 +1,67 @@
+! Messages
+=Convo
+  li row3 p3 round-lg pointer hover:bg-gray1
+    avatar bg-$41 $4 $2
+    grow minw0
+      between
+        semibold sm truncate $1
+        span xs faint $3
+      hint truncate
+        slot
+=Them
+  li row2 bottom
+    avatar size28px xs bg-blue1 blue shrink0 AL
+    px4 py2 round-xl bg-gray1 maxw75% $1
+=Me
+  li row end
+    px4 py2 round-xl bg-accent white maxw75% $1
+
+flex h-screen
+  aside hidden md:stack3 w300px shrink0 p3 br
+    between px2 pt2
+      # xl Messages
+      ghost sm [title="New message"] +
+    input:search [filters=#convos] Search
+    ul#convos stack1 scroll
+      Convo.bg-blue0 Ada Lovelace | AL | 9:41 | blue
+        | Sending the table now
+      Convo Grace Hopper | GH | 8:15 | green
+        | Found the bug. It was a moth.
+      Convo Alan Turing | AT | Tue | amber
+        | Can machines think? Lunch?
+      Convo Design team | DT | Mon | pink
+        | Tim: new mocks are up
+  section grow minw0 col
+    between px4 md:px6 py3 bb
+      row3
+        avatar bg-blue1 blue AL
+        col
+          semibold Ada Lovelace
+          span xs ok ● Active now
+      row2
+        ghost sm Call
+        ghost sm [toggles=#info] Info
+    ul#thread grow stack3 p4 md:p6 scroll
+      template
+        Me {text}
+      hint text-center xs Today 9:30
+      Them Did you get a chance to look at note G?
+      Me Yes! The loop over the cards is beautiful.
+      Me One question about the table on page 3
+      Them Ask away. I'm sending the table now.
+    form row2 p4 bt [adds=#thread]
+      input grow [name=text autocomplete=off required] Message Ada…
+      button:submit primary Send
+  aside#info w260px shrink0 stack4 p6 bl [hidden]
+    stack2 text-center
+      avatar size64px xl bg-blue1 blue mx-auto AL
+      ### Ada Lovelace
+      hint London · 9:41 local time
+    stack2 sm
+      between
+        muted Email
+        | ada@engine.org
+      between
+        muted Shared files
+        | 12
+    button danger full Block

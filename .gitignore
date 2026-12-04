@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+
+*.webm
+demo/runs/.video/
+demo/runs/**/shots/

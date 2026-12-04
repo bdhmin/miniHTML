@@ -1,0 +1,45 @@
+.card.maxw480.mx-auto.col
+  .row.between.px6.py4.bb
+    .lg.bold Notifications
+    a.sm.accent.pointer@# Mark all as read
+
+  .col
+    =Notif
+      .row.gap3.px6.py4.bb[relative]
+        .circle.size40.row.center.bold.white.sm{background: $4} $1
+        .col.gap1.grow
+          .sm Slot
+          .xs.muted $3
+        .circle.size8.bg-blue4[style=$5]{position: absolute; right: 24px; top: 20px}
+
+    .row.gap3.px6.py4.bb[relative]
+      .circle.size40.row.center.bold.white.sm{background: #6366f1} JK
+      .col.gap1.grow
+        .sm **Jamie Kim** commented on **Q3 Roadmap.pdf**
+        .xs.muted 2 minutes ago
+      .circle.size8.pill.bg-blue4[style=position:absolute;right:24px;top:20px]
+
+    .row.gap3.px6.py4.bb[relative]
+      .circle.size40.row.center.bold.white.sm{background: #ec4899} AR
+      .col.gap1.grow
+        .sm **Ana Reyes** shared **Design Handoff.fig**
+        .xs.muted 18 minutes ago
+      .circle.size8.pill.bg-blue4[style=position:absolute;right:24px;top:20px]
+
+    .row.gap3.px6.py4.bb
+      .circle.size40.row.center.bold.white.sm{background: #10b981} TL
+      .col.gap1.grow
+        .sm **Tom Lin** approved **Budget Proposal.xlsx**
+        .xs.muted 1 hour ago
+
+    .row.gap3.px6.py4.bb
+      .circle.size40.row.center.bold.white.sm{background: #f59e0b} SP
+      .col.gap1.grow
+        .sm **Sara Patel** mentioned you in **Marketing Plan.docx**
+        .xs.muted 3 hours ago
+
+    .row.gap3.px6.py4
+      .circle.size40.row.center.bold.white.sm{background: #64748b} DK
+      .col.gap1.grow
+        .sm **David Kwan** archived **Old Contracts.zip**
+        .xs.muted Yesterday

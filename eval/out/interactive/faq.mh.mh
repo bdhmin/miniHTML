@@ -1,0 +1,9 @@
+.col.gap2.maxw480px
+  .tabs
+    .row.gap2
+      button.ghost What is Marble?
+      button.ghost Is it free?
+      button.ghost Can I export?
+    p.muted Documents that are apps.
+    p.muted Yes, for personal use.
+    p.muted Yes, as plain HTML.

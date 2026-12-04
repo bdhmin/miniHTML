@@ -1,0 +1,21 @@
+<div class="w-full bg-white border-b border-gray-200">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+    <span class="text-xl font-bold text-gray-900">Acme</span>
+    <button id="menu-btn" class="px-4 py-2 rounded-md bg-gray-900 text-white text-sm font-medium hover:bg-gray-700">
+      Menu
+    </button>
+  </div>
+  <nav id="nav-links" class="hidden max-w-5xl mx-auto px-4 pb-4">
+    <ul class="flex flex-col sm:flex-row gap-3 sm:gap-6">
+      <li><a href="#" class="text-gray-700 hover:text-gray-900 font-medium">Docs</a></li>
+      <li><a href="#" class="text-gray-700 hover:text-gray-900 font-medium">Pricing</a></li>
+      <li><a href="#" class="text-gray-700 hover:text-gray-900 font-medium">Blog</a></li>
+    </ul>
+  </nav>
+</div>
+
+<script>
+  document.getElementById('menu-btn').addEventListener('click', function () {
+    document.getElementById('nav-links').classList.toggle('hidden');
+  });
+</script>

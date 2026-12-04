@@ -1,0 +1,17 @@
+=Toggle
+  label between py4 bb
+    col
+      medium $1
+      hint $2
+    input:checkbox[name=$3]
+
+container maxw640px py10
+  # mb1 Settings
+  muted mb8 Manage how Acme tells you things.
+  section card py2
+    Toggle Email digests | A summary of what changed, once a day | digest
+    Toggle Agent finished | When a conversation you started is done | agent
+    Toggle Mentions | Someone points at your element | mention
+  row3 end mt6
+    ghost Cancel
+    primary Save changes

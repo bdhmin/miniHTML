@@ -1,0 +1,23 @@
+.container.py16.mx-auto.maxw640px
+  .col.center.gap2.text-center
+    h2.3xl.bold Frequently Asked Questions
+    p.muted.lg Everything you need to know, answered.
+  .col.gap3.mt8
+    details.card
+      summary.semibold.pointer What is included in the subscription?
+      p.muted.mt2 Your subscription includes full access to all features, priority support, and regular updates at no extra cost.
+    details.card
+      summary.semibold.pointer Can I cancel anytime?
+      p.muted.mt2 Yes, you can cancel your subscription at any time from your account settings with no cancellation fees.
+    details.card
+      summary.semibold.pointer Do you offer a free trial?
+      p.muted.mt2 We offer a 14-day free trial with full access to all premium features, no credit card required.
+    details.card
+      summary.semibold.pointer What payment methods do you accept?
+      p.muted.mt2 We accept all major credit cards, PayPal, and bank transfers for annual plans.
+    details.card
+      summary.semibold.pointer How do I contact support?
+      p.muted.mt2 You can reach our support team via email or live chat, available 24/7 to help with any questions.
+  .row.center.gap2.mt8
+    p.muted Still have questions?
+    a.accent.semibold@mailto:support@example.com Contact us

@@ -1,0 +1,38 @@
+table.w-full.border-collapse
+  thead
+    tr
+      th.p4.left Feature
+      th.p4.center Starter
+      th.p4.center.bg-accent.round-lg Pro
+      th.p4.center Enterprise
+  tbody
+    tr.border-b
+      td.p4 Projects
+      td.p4.center 3
+      td.p4.center.bg-blue1 20
+      td.p4.center Unlimited
+    tr.border-b
+      td.p4 Storage
+      td.p4.center 5GB
+      td.p4.center.bg-blue1 100GB
+      td.p4.center 1TB
+    tr.border-b
+      td.p4 Custom domains
+      td.p4.center –
+      td.p4.center.bg-blue1 ✓
+      td.p4.center ✓
+    tr.border-b
+      td.p4 SSO
+      td.p4.center –
+      td.p4.center.bg-blue1 –
+      td.p4.center ✓
+    tr.border-b
+      td.p4 Audit log
+      td.p4.center –
+      td.p4.center.bg-blue1 –
+      td.p4.center ✓
+    tr
+      td.p4 Priority support
+      td.p4.center –
+      td.p4.center.bg-blue1 ✓
+      td.p4.center ✓

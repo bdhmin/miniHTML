@@ -1,0 +1,80 @@
+[
+ {
+  "a": "  p.muted Hello",
+  "b": "  p muted Hello",
+  "ta": 9,
+  "tb": 8
+ },
+ {
+  "a": "  div.row.between Hi",
+  "b": "  div row between Hi",
+  "ta": 10,
+  "tb": 8
+ },
+ {
+  "a": "  .card.col.gap4",
+  "b": "  card stack4",
+  "ta": 10,
+  "tb": 6
+ },
+ {
+  "a": "  .row.gap3",
+  "b": "  row3",
+  "ta": 8,
+  "tb": 4
+ },
+ {
+  "a": "  h1.2xl.bold.m0 Welcome back",
+  "b": "  # Welcome back",
+  "ta": 20,
+  "tb": 8
+ },
+ {
+  "a": "  h2 Pricing",
+  "b": "  ## Pricing",
+  "ta": 9,
+  "tb": 8
+ },
+ {
+  "a": "  a@/docs Docs",
+  "b": "  @/docs Docs",
+  "ta": 10,
+  "tb": 9
+ },
+ {
+  "a": "  button.primary Save",
+  "b": "  primary Save",
+  "ta": 8,
+  "tb": 6
+ },
+ {
+  "a": "  span.chip Open",
+  "b": "  chip Open",
+  "ta": 8,
+  "tb": 6
+ },
+ {
+  "a": "  p.sm.muted.m0 Due soon",
+  "b": "  hint Due soon",
+  "ta": 17,
+  "tb": 8
+ },
+ {
+  "a": "  .circle.size40px.row.center.bg-blue1.semibold.sm AK",
+  "b": "  avatar bg-blue1 AK",
+  "ta": 29,
+  "tb": 14
+ },
+ {
+  "a": "  label.col.gap1.sm.medium\n    | Email\n    input:email.field[name=email] you@x.com",
+  "b": "  input:email[name=email] Email | you@x.com",
+  "ta": 37,
+  "tb": 18
+ },
+ {
+  "a": "  ul.row.gap6.list-none.m0",
+  "b": "  ul row6",
+  "ta": 17,
+  "tb": 6
+ }
+]

@@ -1,0 +1,17 @@
+.grid.cols4.md:cols4.gap4{grid-template-columns: repeat(2, 1fr)}
+  .card.col.gap2
+    span.sm.muted Revenue
+    span.2xl.bold $48,210
+    span.sm.bold.ok +12.5%
+  .card.col.gap2
+    span.sm.muted Active users
+    span.2xl.bold 3,904
+    span.sm.bold.ok +4.1%
+  .card.col.gap2
+    span.sm.muted Churn
+    span.2xl.bold 2.3%
+    span.sm.bold.ok -0.4%
+  .card.col.gap2
+    span.sm.muted Avg. session
+    span.2xl.bold 6m 12s
+    span.sm.bold.danger -8%

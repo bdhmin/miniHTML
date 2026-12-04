@@ -1,0 +1,16 @@
+.card.col.gap2.maxw480px
+  textarea.field#composer[placeholder="What's happening?" rows=4]
+  .row.between
+    span#counter.sm.muted 0/280
+    button.primary#postBtn[disabled] Post
+
+script
+  const ta = $('#composer')
+  const counter = $('#counter')
+  const btn = $('#postBtn')
+  on(ta, 'input', () => {
+    const n = ta.value.length
+    counter.textContent = n + '/280'
+    counter.classList.toggle('danger', n > 280)
+    btn.disabled = n === 0 || n > 280
+  })

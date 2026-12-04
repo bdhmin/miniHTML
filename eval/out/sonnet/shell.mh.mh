@@ -1,0 +1,34 @@
+.row.h-screen.bg-sunk
+  aside.col.w60.bg-surface.bb.gap6.p4{border-right: 1px solid #e5e7eb}
+    .row.gap2.mb4
+      .s8.round.bg-accent
+      - **Marble**
+    nav.col.gap1
+      a.row.gap3.p2.round.muted.pointer.hover:bg-gray1
+        - 🏠
+        - Home
+      a.row.gap3.p2.round.pointer.bg-accent.white
+        - 📊
+        - Dashboard
+      a.row.gap3.p2.round.muted.pointer.hover:bg-gray1
+        - 📁
+        - Projects
+      a.row.gap3.p2.round.muted.pointer.hover:bg-gray1
+        - 👥
+        - Team
+      a.row.gap3.p2.round.muted.pointer.hover:bg-gray1
+        - 📈
+        - Reports
+      a.row.gap3.p2.round.muted.pointer.hover:bg-gray1
+        - ⚙️
+        - Settings
+  .col.grow
+    header.row.between.px6.py3.bb.bg-surface
+      input.field.w80.maxw320px[placeholder="Search…"]
+      .circle.size8.bg-gray2
+    main.col.center.middle.grow.gap3.p6
+      .size24.round-lg.bg-gray1.border.center.middle.mb2
+        .3xl.muted 🗂️
+      .xl.semibold No projects yet
+      .muted Get started by creating your first project to organize your work.
+      button.primary.mt2 Create project

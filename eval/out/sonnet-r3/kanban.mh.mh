@@ -1,0 +1,29 @@
+.flex.gap4.p6.bg-sunk.h-screen{overflow-x: auto}
+  =Card
+    .card.col.gap3.p3.bg-white
+      .medium.sm $1
+      .row.between
+        span.chip.xs{background: $3} $2
+        .circle.size8.row.center.bg-blue1.xs.bold $4
+  .col.gap3.minw280px
+    .row.between
+      .row.gap2
+        span.semibold To do
+        span.chip.xs.bg-gray2 3
+    Card Design onboarding flow | UX | #dbeafe | AM
+    Card Set up CI pipeline | Infra | #fee2e2 | JK
+    Card Write API docs | Docs | #fef9c3 | BM
+  .col.gap3.minw280px
+    .row.between
+      .row.gap2
+        span.semibold In progress
+        span.chip.xs.bg-gray2 2
+    Card Refactor auth module | Backend | #dcfce7 | JK
+    Card Build kanban board UI | Frontend | #ede9fe | AM
+  .col.gap3.minw280px
+    .row.between
+      .row.gap2
+        span.semibold Done
+        span.chip.xs.bg-gray2 2
+    Card Fix login bug | Bugfix | #fee2e2 | BM
+    Card Update dependencies | Chore | #dbeafe | JK

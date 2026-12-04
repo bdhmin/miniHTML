@@ -1,0 +1,4 @@
+interface:
+  display_name: "MiniHTML"
+  short_description: "Write UI with about 80% fewer output tokens"
+  default_prompt: "Use $minihtml to build this page, then compile it to HTML."

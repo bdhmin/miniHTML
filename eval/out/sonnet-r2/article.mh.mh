@@ -1,0 +1,21 @@
+article.container.maxw640px.py10
+  span.chip.sm.accent Design
+  h1.4xl.bold.mt3 The Quiet Art of Designing Interfaces People Forget They're Using
+  .row.gap3.mt5
+    .circle.size40.bg-gray2
+    .col
+      span.semibold.sm Author Name
+      span.xs.muted September 22, 2026
+  .row.gap2.mt4
+    span.chip.xs UX
+    span.chip.xs Design Systems
+    span.chip.xs Case Study
+  .col.gap4.mt6
+    p.base.ink
+      | Good interface design rarely announces itself. It recedes into the background, letting people move through a product without ever pausing to think about the buttons, the spacing, or the flow. **The best interfaces are the ones nobody notices at all.** That invisibility is not an accident; it is the product of hundreds of small, deliberate decisions.
+    p.base.ink
+      | Every choice, from type scale to color contrast, either reduces friction or adds it. Teams that treat these choices as afterthoughts often end up with products that feel disjointed, even when each individual screen looks polished. Consistency across a product's own [design system](/design-system) is what turns isolated screens into a coherent experience.
+    blockquote.border-l4.pl4.italic.lg.muted.my2
+      | "Design is not just what it looks like. Design is how it works — and whether anyone has to think about it at all."
+    p.base.ink
+      | That is why the strongest teams invest early in shared components, written principles, and a shared vocabulary. It's slower at first, but it compounds: every new feature becomes easier to build, and every user interaction feels a little more familiar than the last.

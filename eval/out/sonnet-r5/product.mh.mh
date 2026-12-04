@@ -1,0 +1,14 @@
+.card.w320px.p0.round-lg.shadow.clip
+  img.w100%.h200px@https://picsum.photos/seed/shoe/480/320 Trail Runner 2
+  .col.gap8.p16
+    .lg.semibold Trail Runner 2
+    .row.gap6
+      span.amber5 ★★★★☆
+      span.sm.muted (4.5) · 128 reviews
+    .row.gap8.middle
+      span.xl.bold Trail Runner 2 $89
+      span.sm.muted{text-decoration: line-through} $120
+    .row.gap8
+      span.chip 8
+      span.chip 9
+    button.primary.full.mt8 Add to cart

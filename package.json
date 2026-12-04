@@ -1,0 +1,14 @@
+{
+  "name": "minihtml",
+  "version": "0.3.0",
+  "description": "Write web pages and UI with about 80% fewer output tokens: one line per element, nothing closes, compiles to plain HTML and CSS.",
+  "type": "module",
+  "bin": { "mh": "scripts/mh.mjs", "minihtml": "scripts/mh.mjs" },
+  "main": "scripts/minihtml.js",
+  "files": ["scripts/", "SKILL.md", "SPEC.md", "examples/"],
+  "scripts": { "test": "node --test test/minihtml.test.mjs" },
+  "engines": { "node": ">=18" },
+  "keywords": ["html", "llm", "tokens", "tailwind", "agent-skill", "claude-code", "codegen"],
+  "repository": "github:bdhmin/minihtml",
+  "license": "MIT"
+}

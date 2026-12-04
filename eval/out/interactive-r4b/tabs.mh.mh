@@ -1,0 +1,19 @@
+card stack4 maxw560px mx-auto
+  # Account settings
+  div.tabs stack4
+    row2 bb
+      button ghost selected:accent selected:semibold Profile
+      button ghost selected:accent selected:semibold Security
+      button ghost selected:accent selected:semibold Billing
+    stack4
+      ## Profile settings
+      input[name=name] Full name | Jane Doe
+      input:email[name=email] Email | jane@example.com
+    stack4
+      ## Security settings
+      input:password[name=password] New password | ••••••••
+      input:password[name=confirm] Confirm password | ••••••••
+    stack4
+      ## Billing settings
+      input[name=card] Card number | 4242 4242 4242 4242
+      input[name=zip] Billing ZIP | 92093

@@ -1,0 +1,38 @@
+<div class="max-w-xl mx-auto my-10 p-6 bg-white rounded-lg shadow-md space-y-3">
+  <h1 class="text-2xl font-bold text-gray-800 mb-4">FAQ</h1>
+
+  <div class="border-b border-gray-200 pb-3">
+    <button class="faq-question w-full text-left flex justify-between items-center font-medium text-gray-800 hover:text-indigo-600 focus:outline-none">
+      <span>What is Marble?</span>
+      <span class="faq-icon transition-transform duration-200 text-indigo-600">+</span>
+    </button>
+    <p class="faq-answer hidden mt-2 text-gray-600">Documents that are apps.</p>
+  </div>
+
+  <div class="border-b border-gray-200 pb-3">
+    <button class="faq-question w-full text-left flex justify-between items-center font-medium text-gray-800 hover:text-indigo-600 focus:outline-none">
+      <span>Is it free?</span>
+      <span class="faq-icon transition-transform duration-200 text-indigo-600">+</span>
+    </button>
+    <p class="faq-answer hidden mt-2 text-gray-600">Yes, for personal use.</p>
+  </div>
+
+  <div class="pb-3">
+    <button class="faq-question w-full text-left flex justify-between items-center font-medium text-gray-800 hover:text-indigo-600 focus:outline-none">
+      <span>Can I export?</span>
+      <span class="faq-icon transition-transform duration-200 text-indigo-600">+</span>
+    </button>
+    <p class="faq-answer hidden mt-2 text-gray-600">Yes, as plain HTML.</p>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('.faq-question').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var answer = btn.parentElement.querySelector('.faq-answer');
+      var icon = btn.querySelector('.faq-icon');
+      answer.classList.toggle('hidden');
+      icon.textContent = answer.classList.contains('hidden') ? '+' : '−';
+    });
+  });
+</script>

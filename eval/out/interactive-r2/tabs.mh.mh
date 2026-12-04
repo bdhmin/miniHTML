@@ -1,0 +1,31 @@
+.container.maxw640px.p6
+  h1.xl.bold.mb4 Account settings
+  .tabs.col.gap4
+    .row.gap2
+      button.selected:accent Profile
+      button Security
+      button Billing
+    .col.gap3
+      h2.lg.semibold Profile settings
+      label.field
+        - Full name
+        input.field[name=name value="Bomin Kim"]
+      label.field
+        - Email
+        input.field[name=email value=ada@example.com]
+    .col.gap3[hidden]
+      h2.lg.semibold Security settings
+      label.field
+        - Current password
+        input.field[type=password name=current_password]
+      label.field
+        - New password
+        input.field[type=password name=new_password]
+    .col.gap3[hidden]
+      h2.lg.semibold Billing settings
+      label.field
+        - Card number
+        input.field[name=card_number placeholder="1234 5678 9012 3456"]
+      label.field
+        - Billing address
+        input.field[name=billing_address]

@@ -1,0 +1,36 @@
+card stack4 maxw800px mx-auto
+  stack1
+    # Compare plans
+    hint Pick the plan that fits your team. Upgrade or downgrade at any time.
+  =Row
+    tr
+      td medium $1
+      td text-center $2
+      td text-center bg-blue1 semibold $3
+      td text-center $4
+  table
+    thead
+      tr
+        th text-left Features
+        th text-center Starter
+        th text-center bg-blue1
+          stack1
+            accent semibold Pro
+            chip Most popular
+        th text-center Enterprise
+    tbody
+      Row Projects | 3 | 25 | Unlimited
+      Row Storage | 5 GB | 100 GB | 1 TB
+      Row Custom domains | — | ✓ | ✓
+      Row SSO | — | — | ✓
+      Row Audit log | — | ✓ | ✓
+      Row Priority support | — | ✓ | ✓
+    tfoot
+      tr
+        td
+        td text-center
+          ghost Choose Starter
+        td text-center bg-blue1
+          primary Choose Pro
+        td text-center
+          ghost Contact sales

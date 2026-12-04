@@ -1,0 +1,15 @@
+.container.py12
+  table.w100%
+    thead
+      tr
+        th.text-left.p4 Feature
+        th.text-center.p4 Starter
+        th.text-center.p4.bg-accent.round-lg Pro
+        th.text-center.p4 Enterprise
+    tbody
+      - Projects | 3 | 20 | Unlimited
+      - Storage | 5 GB | 100 GB | 1 TB
+      - Custom domains | – | ✓ | ✓
+      - SSO | – | – | ✓
+      - Audit log | – | ✓ | ✓
+      - Priority support | – | ✓ | ✓

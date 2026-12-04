@@ -1,0 +1,36 @@
+.col.gap4.p6.maxw480px
+  .col.gap3#cart
+    .row.between
+      span Coffee
+      .row.gap2
+        button.ghost[data-price=4 data-action=dec] −
+        span.qty 1
+        button.ghost[data-price=4 data-action=inc] +
+    .row.between
+      span Bagel
+      .row.gap2
+        button.ghost[data-price=3 data-action=dec] −
+        span.qty 1
+        button.ghost[data-price=3 data-action=inc] +
+  .bold Total: $4
+  script
+    let items = [
+      {price: 4, qty: 1},
+      {price: 3, qty: 1}
+    ];
+    function render() {
+      const rows = $$('#cart > div');
+      rows.forEach((row, i) => {
+        row.querySelector('.qty').textContent = items[i].qty;
+      });
+      const total = items.reduce((s, it) => s + it.price * it.qty, 0);
+      $('.bold').textContent = 'Total: $' + total;
+    }
+    on('#cart button', 'click', (e) => {
+      const row = e.target.closest('#cart > div');
+      const rows = $$('#cart > div');
+      const i = rows.indexOf(row);
+      if (e.target.dataset.action === 'inc') items[i].qty++;
+      if (e.target.dataset.action === 'dec') items[i].qty = Math.max(0, items[i].qty - 1);
+      render();
+    });

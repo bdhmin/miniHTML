@@ -1,0 +1,27 @@
+.col.gap3.maxw480px
+  input.field[placeholder="Search contacts" filters=#contacts]
+  ul#contacts.col.gap1.list-none.m0.p0
+    li.row.between.p2.round.border
+      span Ada Lovelace
+      span.sm.muted ada@example.com
+    li.row.between.p2.round.border
+      span Alan Turing
+      span.sm.muted alan@example.com
+    li.row.between.p2.round.border
+      span Grace Hopper
+      span.sm.muted grace@example.com
+    li.row.between.p2.round.border
+      span Linus Torvalds
+      span.sm.muted linus@example.com
+    li.row.between.p2.round.border
+      span Margaret Hamilton
+      span.sm.muted margaret@example.com
+    li.row.between.p2.round.border
+      span Tim Berners-Lee
+      span.sm.muted tim@example.com
+    li.row.between.p2.round.border
+      span Barbara Liskov
+      span.sm.muted barbara@example.com
+    li.row.between.p2.round.border
+      span Dennis Ritchie
+      span.sm.muted dennis@example.com

@@ -1,0 +1,57 @@
+<div class="max-w-sm mx-auto mt-10 p-6 bg-white rounded-xl shadow-md border border-gray-200">
+  <h1 class="text-xl font-bold text-gray-800 mb-4">Shopping Cart</h1>
+
+  <div class="space-y-4">
+    <div class="flex items-center justify-between" data-item data-price="4">
+      <span class="text-gray-700 font-medium">Coffee <span class="text-gray-400 text-sm">($4)</span></span>
+      <div class="flex items-center gap-3">
+        <button data-action="decrease" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold">−</button>
+        <span data-qty class="w-6 text-center font-semibold">1</span>
+        <button data-action="increase" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold">+</button>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between" data-item data-price="3">
+      <span class="text-gray-700 font-medium">Bagel <span class="text-gray-400 text-sm">($3)</span></span>
+      <div class="flex items-center gap-3">
+        <button data-action="decrease" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold">−</button>
+        <span data-qty class="w-6 text-center font-semibold">1</span>
+        <button data-action="increase" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold">+</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-6 pt-4 border-t border-gray-200 text-lg font-bold text-gray-800">
+    Total: $<span id="total">7</span>
+  </div>
+</div>
+
+<script>
+  const items = document.querySelectorAll('[data-item]');
+  const totalEl = document.getElementById('total');
+
+  function updateTotal() {
+    let total = 0;
+    items.forEach(item => {
+      const price = parseFloat(item.dataset.price);
+      const qty = parseInt(item.querySelector('[data-qty]').textContent);
+      total += price * qty;
+    });
+    totalEl.textContent = total;
+  }
+
+  items.forEach(item => {
+    const qtyEl = item.querySelector('[data-qty]');
+    item.querySelector('[data-action="increase"]').addEventListener('click', () => {
+      qtyEl.textContent = parseInt(qtyEl.textContent) + 1;
+      updateTotal();
+    });
+    item.querySelector('[data-action="decrease"]').addEventListener('click', () => {
+      const current = parseInt(qtyEl.textContent);
+      if (current > 0) {
+        qtyEl.textContent = current - 1;
+        updateTotal();
+      }
+    });
+  });
+</script>

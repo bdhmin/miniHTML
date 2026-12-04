@@ -1,0 +1,35 @@
+=Avatar initials|color
+  .circle.size8.row.center.middle.white.bold.xs.bg-$2 $1
+
+=Tag text|color
+  .chip.xs.bold.bg-$2 $1
+
+=Card title|tagtext|tagcolor|initials|avatarcolor
+  .card.col.gap3.p3.mb3.bg-surface
+    .semibold.base $1
+    .row.between.middle
+      Tag $2|$3
+      Avatar $4|$5
+
+.row.gap4.p6.bg-sunk.overflow-x-auto
+  .col.gap3.minw260px
+    .row.between.middle.mb2
+      .bold.lg To do
+      .chip.pill.xs.bold.bg-gray2 3
+    Card Design onboarding flow|UX|bg-purple4|AL|bg-purple5
+    Card Set up CI pipeline|Infra|bg-blue4|BM|bg-blue5
+    Card Write API docs|Docs|bg-gray4|JK|bg-gray5
+
+  .col.gap3.minw260px
+    .row.between.middle.mb2
+      .bold.lg In progress
+      .chip.pill.xs.bold.bg-gray2 2
+    Card Refactor auth module|Backend|bg-green4|BM|bg-green5
+    Card Build kanban UI|Frontend|bg-yellow4|AL|bg-yellow5
+
+  .col.gap3.minw260px
+    .row.between.middle.mb2
+      .bold.lg Done
+      .chip.pill.xs.bold.bg-gray2 2
+    Card Fix login bug|Bug|bg-red4|JK|bg-red5
+    Card Deploy staging env|Infra|bg-blue4|BM|bg-blue5

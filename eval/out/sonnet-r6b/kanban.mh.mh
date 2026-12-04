@@ -1,0 +1,31 @@
+=Task
+  card stack3 shadow
+    semibold $1
+    between
+      chip $2
+      avatar size32px bg-blue1 $3
+section stack4 p6
+  between
+    # Project board
+    hint Sprint 14
+  div.board flex gap4 {overflow-x: auto} pb4
+    section stack3 bg-sunk round-lg p4 minw280px grow {flex: 1 0 280px}
+      between
+        ## To do
+        chip bg-gray1 sm 3
+      Task Design onboarding flow | Design | JK
+      Task Write API docs | Docs | AL
+      Task Set up analytics events | Data | MR
+    section stack3 bg-sunk round-lg p4 minw280px grow {flex: 1 0 280px}
+      between
+        ## In progress
+        chip bg-blue1 sm 3
+      Task Fix login redirect bug | Bug | AL
+      Task Build settings page | Feature | TS
+      Task Migrate to new database | Backend | JK
+    section stack3 bg-sunk round-lg p4 minw280px grow {flex: 1 0 280px}
+      between
+        ## Done
+        chip bg-green1 sm 2
+      Task Launch landing page | Marketing | MR
+      Task Set up CI pipeline | DevOps | TS

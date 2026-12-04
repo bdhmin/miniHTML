@@ -1,0 +1,15 @@
+scrim
+  card stack4 maxw400px full relative [role=dialog aria-modal=true aria-labelledby=title]
+    between
+      span
+      button ghost [closes aria-label=Close] ×
+    stack1
+      # Create your account
+      hint Join in under a minute. No credit card required.
+    form stack4
+      input:text[name=name required autocomplete=name] Full name | Jane Doe
+      input:email[name=email required autocomplete=email] Email | you@example.com
+      input:password[name=password required minlength=8 autocomplete=new-password] Password | At least 8 characters
+      input:checkbox[name=terms required] I agree to the [Terms of Service](/terms)
+      button:submit primary full Create account
+    p text-center muted sm Already have an account? [Log in](/login)

@@ -1,0 +1,26 @@
+.row.h-screen
+  aside.col.w240px.bg-surface.bb{border-right: 1px solid #e5e7eb}
+    .row.gap2.px6.py5
+      .circle.size32px.row.center.bg-blue1.bold.blue6 A
+      span.bold.lg Aperture
+    nav.col.gap1.px3.mt4
+      a.row.gap3.px3.py2.round.muted.hover:bg-gray1@/dashboard 🏠 Dashboard
+      a.row.gap3.px3.py2.round.bg-blue1.blue6.semibold@/projects 📁 Projects
+      a.row.gap3.px3.py2.round.muted.hover:bg-gray1@/tasks ✅ Tasks
+      a.row.gap3.px3.py2.round.muted.hover:bg-gray1@/team 👥 Team
+      a.row.gap3.px3.py2.round.muted.hover:bg-gray1@/analytics 📊 Analytics
+      a.row.gap3.px3.py2.round.muted.hover:bg-gray1@/settings ⚙️ Settings
+
+  .col.grow
+    header.row.between.px6.py3.bb{border-bottom: 1px solid #e5e7eb}
+      .row.gap2.field.w320px
+        span.muted 🔍
+        input[type=text placeholder="Search…"].grow.border-0{outline: none}
+      .row.gap3
+        .circle.size36px.bg-gray2.row.center.bold.gray6 BM
+
+    main.col.center.grow.gap4.p8
+      .circle.size120px.bg-sunk.row.center.faint.6xl 🗂️
+      h1.xl.semibold.ink No projects yet
+      p.muted.text-center.maxw360px Create your first project to start organizing tasks, files, and your team in one place.
+      button.primary.mt2 + New Project

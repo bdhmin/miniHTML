@@ -1,0 +1,83 @@
+<div class="min-h-screen bg-gray-100 flex items-center justify-center p-6">
+  <div class="w-full max-w-md bg-white rounded-lg shadow p-6">
+    <h1 class="text-xl font-semibold text-gray-800 mb-4">Todo List</h1>
+
+    <div class="flex gap-2 mb-4">
+      <input
+        id="new-task-input"
+        type="text"
+        placeholder="New task"
+        class="flex-1 border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+      <button
+        id="add-task-btn"
+        class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded text-sm font-medium"
+      >
+        Add
+      </button>
+    </div>
+
+    <ul id="task-list" class="space-y-2 mb-4"></ul>
+
+    <p class="text-sm text-gray-600">
+      <span id="remaining-count">0</span> remaining
+    </p>
+  </div>
+</div>
+
+<script>
+  const input = document.getElementById('new-task-input');
+  const addBtn = document.getElementById('add-task-btn');
+  const list = document.getElementById('task-list');
+  const remainingCount = document.getElementById('remaining-count');
+
+  function updateCount() {
+    const remaining = list.querySelectorAll('input[type="checkbox"]:not(:checked)').length;
+    remainingCount.textContent = remaining;
+  }
+
+  function addTask() {
+    const text = input.value.trim();
+    if (!text) return;
+
+    const li = document.createElement('li');
+    li.className = 'flex items-center gap-2 border border-gray-200 rounded px-3 py-2';
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.className = 'h-4 w-4 text-blue-500';
+    checkbox.addEventListener('change', () => {
+      span.classList.toggle('line-through', checkbox.checked);
+      span.classList.toggle('text-gray-400', checkbox.checked);
+      updateCount();
+    });
+
+    const span = document.createElement('span');
+    span.textContent = text;
+    span.className = 'flex-1 text-sm text-gray-800';
+
+    const removeBtn = document.createElement('button');
+    removeBtn.textContent = 'Remove';
+    removeBtn.className = 'text-red-500 hover:text-red-600 text-xs font-medium';
+    removeBtn.addEventListener('click', () => {
+      li.remove();
+      updateCount();
+    });
+
+    li.appendChild(checkbox);
+    li.appendChild(span);
+    li.appendChild(removeBtn);
+    list.appendChild(li);
+
+    input.value = '';
+    input.focus();
+    updateCount();
+  }
+
+  addBtn.addEventListener('click', addTask);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') addTask();
+  });
+
+  updateCount();
+</script>

@@ -1,0 +1,242 @@
+{
+ "dashboard-opus-2026-12-04T17-46-12-857Z": {
+  "id": "dashboard",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 2,
+   "quality": 2,
+   "broken": true
+  },
+  "better": "tailwind",
+  "why": "A shows raw span markup as text in its KPI cards and in every status cell, so its coloured tags never appear, while B shows every requested part cleanly and has real coloured status tags."
+ },
+ "inbox-opus-2026-12-04T17-35-37-171Z": {
+  "id": "inbox",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 4,
+   "quality": 3,
+   "broken": true
+  },
+  "better": "tailwind",
+  "why": "A shows a raw '<br>' tag in the signature, stray bullet dots in the message list and no highlight on the open message, while B is a polished, complete inbox with a selected-row state, avatars, unread markers and a clean reply box."
+ },
+ "kanban-opus-2026-12-04T17-45-33-937Z": {
+  "id": "kanban",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 3,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both meet the brief, but B fills the full width with even columns, shows assignee names and colour-coded tags, and gives each column a clearer add-card button, while A leaves empty space on the right and has a stray-looking × on every card."
+ },
+ "dashboard-opus-2026-12-04T17-35-37-168Z": {
+  "id": "dashboard",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "B looks more like a finished product: its weekly bars have date labels with the current week highlighted, its KPI changes are coloured green and red, and its order table has more status types and columns, while A is clean but plainer, with no colour on its KPI changes."
+ },
+ "music-opus-2026-12-04T17-46-23-063Z": {
+  "id": "music",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 4,
+   "quality": 2,
+   "broken": true
+  },
+  "better": "tailwind",
+  "why": "In A, the control icons, the tag pills and the queue's footer button are nearly invisible because their text is the same colour as the background, while B shows every control clearly and its layout is polished and balanced."
+ },
+ "inbox-sonnet-2026-12-04T17-44-52-169Z": {
+  "id": "inbox",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 1,
+   "quality": 2,
+   "broken": true
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "minihtml",
+  "why": "A shows every requested part: folders with counts, a searchable message list, and the open message with a reply box, while B shows no folders, no messages and an empty reading pane, so its content clearly failed to render."
+ },
+ "music-opus-2026-12-04T17-36-25-650Z": {
+  "id": "music",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "A has crisp, consistent SVG control icons and a clearer queue with the current track highlighted, while B's controls are tiny mismatched glyphs (emoji speaker icons, small skip/pause symbols) that look less finished."
+ },
+ "dashboard-sonnet-2026-12-04T17-44-52-166Z": {
+  "id": "dashboard",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 3,
+   "quality": 2,
+   "broken": true
+  },
+  "better": "tailwind",
+  "why": "A shows clean coloured status tags and a polished layout, while B prints raw <span class=\"chip ...\"> markup in place of every status tag and also wraps dates and KPI text awkwardly."
+ },
+ "landing-opus-2026-12-04T17-36-18-524Z": {
+  "id": "landing",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both pages have every requested section, but A has a stronger hero with a two-tone headline, a dark Pro card that stands out, and a bolder look overall, while B is clean but plainer, with a weak secondary hero button and a Pro plan that barely stands out from the others."
+ },
+ "landing-opus-2026-12-04T17-46-03-677Z": {
+  "id": "landing",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both have every section, but A looks more finished: its secondary buttons have real borders, its Pro plan stands out clearly, and its footer is fuller, while B's hero badge sits off-centre and its secondary buttons are plain text."
+ },
+ "music-sonnet-2026-12-04T17-45-39-683Z": {
+  "id": "music",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 3,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "B's queue has artwork and is laid out cleanly, while A squeezes its queue into a narrow column so the track titles wrap awkwardly, though B leaves a large empty space at the bottom of the player card."
+ },
+ "landing-sonnet-2026-12-04T17-44-52-162Z": {
+  "id": "landing",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "Both pages have everything the request asks for, but B looks more finished: it has real icons, a product preview under the hero, a clearer pricing layout and a full multi-column footer, while A's secondary button is plain text with no button styling and its icon glyphs look like placeholders."
+ },
+ "inbox-opus-2026-12-04T17-45-35-266Z": {
+  "id": "inbox",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": true
+  },
+  "minihtml": {
+   "completeness": 5,
+   "quality": 3,
+   "broken": true
+  },
+  "better": "tailwind",
+  "why": "Both have every requested part, but A's message list shows stray default list bullets and doesn't mark the open message, while B is more polished overall (clear selected row, labels, toolbar) even though its reply box and Send button are cut off at the bottom and it uses emoji icons and a coloured edge on the selected row."
+ },
+ "kanban-opus-2026-12-04T17-32-47-837Z": {
+  "id": "kanban",
+  "model": "claude-opus-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 4,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 4,
+   "quality": 3,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "B's cards are richer, with coloured tags, assignee names and struck-through Done items, and its tidy 'Add a card' buttons beat A's add-card fields that sit open in every column; A's header also says 11 cards when the board shows 10, though B's overlapping header avatars cut off some initials."
+ },
+ "kanban-sonnet-2026-12-04T17-32-47-838Z": {
+  "id": "kanban",
+  "model": "claude-sonnet-5-5",
+  "tailwind": {
+   "completeness": 5,
+   "quality": 5,
+   "broken": false
+  },
+  "minihtml": {
+   "completeness": 4,
+   "quality": 4,
+   "broken": false
+  },
+  "better": "tailwind",
+  "why": "A shows each assignee's full name next to a coloured avatar and its columns fill the full width, while B shows assignees only as initials, leaves empty space on the right and gives every card the same grey tag."
+ }
+}

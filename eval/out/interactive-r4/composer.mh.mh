@@ -1,0 +1,16 @@
+card stack3 maxw480px mx-auto
+  textarea#post [name=post rows=4] What's happening?
+  between
+    span#count muted sm 0/280
+    primary#send [disabled] Post
+  script
+    const t = $('#post'), c = $('#count'), b = $('#send');
+    const update = () => {
+      const n = t.value.length;
+      c.textContent = n + '/280';
+      c.classList.toggle('danger', n > 280);
+      c.classList.toggle('muted', n <= 280);
+      b.disabled = n === 0 || n > 280;
+    };
+    t.addEventListener('input', update);
+    update();

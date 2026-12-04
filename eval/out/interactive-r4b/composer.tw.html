@@ -1,0 +1,40 @@
+<div class="max-w-xl mx-auto p-4 bg-white rounded-2xl shadow border border-gray-200">
+  <textarea
+    id="post-textarea"
+    placeholder="What's happening?"
+    class="w-full resize-none h-28 text-lg text-gray-800 placeholder-gray-400 focus:outline-none border-none"
+  ></textarea>
+
+  <div class="flex items-center justify-between border-t border-gray-100 pt-3 mt-2">
+    <span id="char-counter" class="text-sm text-gray-500">0/280</span>
+    <button
+      id="post-btn"
+      disabled
+      class="px-5 py-2 rounded-full font-semibold text-white bg-blue-500 disabled:bg-blue-300 disabled:cursor-not-allowed hover:bg-blue-600 transition-colors"
+    >
+      Post
+    </button>
+  </div>
+</div>
+
+<script>
+  const textarea = document.getElementById('post-textarea');
+  const counter = document.getElementById('char-counter');
+  const postBtn = document.getElementById('post-btn');
+  const MAX = 280;
+
+  textarea.addEventListener('input', () => {
+    const len = textarea.value.length;
+    counter.textContent = `${len}/${MAX}`;
+
+    if (len > MAX) {
+      counter.classList.add('text-red-500');
+      counter.classList.remove('text-gray-500');
+    } else {
+      counter.classList.remove('text-red-500');
+      counter.classList.add('text-gray-500');
+    }
+
+    postBtn.disabled = len === 0 || len > MAX;
+  });
+</script>

@@ -1,0 +1,22 @@
+section.py16.px6
+  .maxw640.mx-auto.text-center
+    h2.3xl.bold FAQ
+    p.muted.mt2 Answers to common questions about our product and billing.
+    .col.gap3.mt10.text-left
+      details.card.p4
+        summary.semibold.pointer How do I get started?
+        p.sm.muted.mt2 Sign up for a free account, verify your email, and follow the onboarding checklist to create your first project.
+      details.card.p4
+        summary.semibold.pointer Can I change my plan later?
+        p.sm.muted.mt2 Yes. You can upgrade or downgrade at any time from your account settings, and changes take effect immediately.
+      details.card.p4
+        summary.semibold.pointer What payment methods do you accept?
+        p.sm.muted.mt2 We accept all major credit cards, PayPal, and wire transfers for annual enterprise plans.
+      details.card.p4
+        summary.semibold.pointer Is there a free trial?
+        p.sm.muted.mt2 Every plan includes a 14-day free trial with full access to all features, no credit card required.
+      details.card.p4
+        summary.semibold.pointer How do I cancel my subscription?
+        p.sm.muted.mt2 Go to Billing in your dashboard and click Cancel Subscription. You'll retain access until the end of the billing period.
+    p.sm.muted.mt10
+      | Still have questions? `Reach out to `[our support team](mailto:ada@example.com) and we'll get back to you shortly.

@@ -1,0 +1,7 @@
+.col.gap2.maxw480px
+  button.card.w-full.text-left[toggles=#a1] What is Marble?
+  p#a1.sm.muted[hidden] Documents that are apps.
+  button.card.w-full.text-left[toggles=#a2] Is it free?
+  p#a2.sm.muted[hidden] Yes, for personal use.
+  button.card.w-full.text-left[toggles=#a3] Can I export?
+  p#a3.sm.muted[hidden] Yes, as plain HTML.

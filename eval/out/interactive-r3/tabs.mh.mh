@@ -1,0 +1,36 @@
+.container.py8
+  h1.xl.bold.mb6 Account Settings
+  .tabs
+    .row.gap2
+      button.selected:accent Profile
+      button Security
+      button Billing
+    .col.gap4
+      h2.lg.semibold Profile settings
+      .field
+        label[for=name] Full name
+        input.field#name[name=name value="Jane Doe"]
+      .field
+        label[for=email] Email
+        input.field#email[name=email type=email value=ada@example.com]
+    .col.gap4[hidden]
+      h2.lg.semibold Security settings
+      .field
+        label[for=password] Password
+        input.field#password[name=password type=password]
+      .field
+        label[for=twofa] Two-factor authentication
+        select.field#twofa[name=twofa]
+          option Enabled
+          option Disabled
+    .col.gap4[hidden]
+      h2.lg.semibold Billing settings
+      .field
+        label[for=plan] Plan
+        select.field#plan[name=plan]
+          option Free
+          option Pro
+          option Enterprise
+      .field
+        label[for=card] Card number
+        input.field#card[name=card placeholder="**** **** **** ****"]

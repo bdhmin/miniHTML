@@ -1,0 +1,7 @@
+nav between px6 py3 bb
+  @/ bold lg Acme
+  ul row6 muted
+    @/docs Docs
+    @/pricing Pricing
+    @/blog Blog
+  primary Sign up

@@ -1,0 +1,44 @@
+! Calculator
+=Key
+  button xl py2 round-xl [data-k="$1"] $1
+
+min-h-screen flex center p4 bg-gray1
+  card w300px stack4 p5 round-xl shadow-lg
+    stack0 right px2
+      p#expr sm faint h20px truncate
+      output#out 4xl light truncate 0
+    cols4 gap2
+      Key.bg-gray2 C
+      Key.bg-gray2 ±
+      Key.bg-gray2 %
+      Key.bg-amber5.white ÷
+      Key 7
+      Key 8
+      Key 9
+      Key.bg-amber5.white ×
+      Key 4
+      Key 5
+      Key 6
+      Key.bg-amber5.white −
+      Key 1
+      Key 2
+      Key 3
+      Key.bg-amber5.white +
+      Key.span2 0
+      Key .
+      Key.bg-accent.white =
+script
+  let cur = '0', prev = null, op = null, fresh = true;
+  const ops = { '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b };
+  const show = () => { $('#out').textContent = cur; $('#expr').textContent = prev != null ? prev + ' ' + op : ''; };
+  on('[data-k]', 'click', (e, b) => {
+    const k = b.dataset.k;
+    if (/[0-9]/.test(k)) { cur = fresh || cur === '0' ? k : cur + k; fresh = false; }
+    else if (k === '.') { if (fresh) cur = '0'; if (!cur.includes('.')) cur += '.'; fresh = false; }
+    else if (k === 'C') { cur = '0'; prev = op = null; fresh = true; }
+    else if (k === '±') cur = String(-cur);
+    else if (k === '%') cur = String(cur / 100);
+    else if (k === '=') { if (op) { cur = String(+ops[op](+prev, +cur).toPrecision(12)); prev = op = null; fresh = true; } }
+    else { if (op && !fresh) cur = String(+ops[op](+prev, +cur).toPrecision(12)); prev = cur; op = k; fresh = true; }
+    show();
+  });

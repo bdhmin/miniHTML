@@ -1,0 +1,7 @@
+.col.gap2.maxw480px
+  button.btn[toggles=#a1] What is Marble?
+  p.sm.muted[hidden]#a1 Documents that are apps.
+  button.btn[toggles=#a2] Is it free?
+  p.sm.muted[hidden]#a2 Yes, for personal use.
+  button.btn[toggles=#a3] Can I export?
+  p.sm.muted[hidden]#a3 Yes, as plain HTML.

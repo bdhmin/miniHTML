@@ -1,0 +1,39 @@
+card stack0 maxw480px mx-auto p0 clip
+  header between px5 py4 bb
+    ## Notifications
+    @# [id=mark-all] sm medium Mark all as read
+  ul#list stack0
+    li.item row3 px5 py4 bb bg-blue1/30
+      avatar size40px bg-blue1 blue6 AL
+      stack1 grow
+        p **Alice Lopez** commented on *Q4 Roadmap*
+        hint 2 minutes ago
+      span.dot [aria-label="Unread"] size10px circle bg-accent
+    li.item row3 px5 py4 bb bg-blue1/30
+      avatar size40px bg-green1 green6 JK
+      stack1 grow
+        p **Jamal Kim** shared *Brand Guidelines v2* with you
+        hint 18 minutes ago
+      span.dot [aria-label="Unread"] size10px circle bg-accent
+    li.item row3 px5 py4 bb
+      avatar size40px bg-purple1 purple6 MR
+      stack1 grow
+        p **Maria Rossi** mentioned you in *Onboarding Checklist*
+        hint 1 hour ago
+    li.item row3 px5 py4 bb
+      avatar size40px bg-orange1 orange6 TN
+      stack1 grow
+        p **Tom Nguyen** approved *Vendor Contract*
+        hint 3 hours ago
+    li.item row3 px5 py4
+      avatar size40px bg-red1 red6 SP
+      stack1 grow
+        p **Sara Patel** edited *Budget Forecast 2027*
+        hint Yesterday
+script
+  on('#mark-all', 'click', e => {
+    e.preventDefault();
+    $$('#list .dot').forEach(d => d.remove());
+    $$('#list .item').forEach(li => li.classList.remove('bg-blue1/30'));
+    $$('#list .item').forEach(li => li.style.background = 'transparent');
+  });

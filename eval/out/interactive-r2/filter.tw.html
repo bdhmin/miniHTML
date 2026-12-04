@@ -1,0 +1,82 @@
+<div class="max-w-md mx-auto mt-10 bg-white rounded-xl shadow-md p-6">
+  <h1 class="text-xl font-semibold text-gray-800 mb-4">Contacts</h1>
+  <div class="relative mb-4">
+    <input
+      id="searchInput"
+      type="text"
+      placeholder="Search contacts"
+      class="w-full border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+    />
+  </div>
+  <ul id="contactList" class="divide-y divide-gray-200">
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name font-medium text-gray-800">Ada Lovelace</p>
+        <p class="text-sm text-gray-500">ada.lovelace@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name font-medium text-gray-800">Alan Turing</p>
+        <p class="text-sm text-gray-500">alan.turing@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name font-medium text-gray-800">Grace Hopper</p>
+        <p class="text-sm text-gray-500">grace.hopper@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name font-medium text-gray-800">Linus Torvalds</p>
+        <p class="text-sm text-gray-500">linus.torvalds@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name font-medium text-gray-800">Margaret Hamilton</p>
+        <p class="text-sm text-gray-500">margaret.hamilton@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name font-medium text-gray-800">Tim Berners-Lee</p>
+        <p class="text-sm text-gray-500">tim.bernerslee@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name font-medium text-gray-800">Barbara Liskov</p>
+        <p class="text-sm text-gray-500">barbara.liskov@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name font-medium text-gray-800">Dennis Ritchie</p>
+        <p class="text-sm text-gray-500">dennis.ritchie@example.com</p>
+      </div>
+    </li>
+  </ul>
+  <p id="noResults" class="hidden text-center text-gray-400 text-sm py-4">No contacts found</p>
+</div>
+
+<script>
+  const searchInput = document.getElementById('searchInput');
+  const contactItems = document.querySelectorAll('.contact-item');
+  const noResults = document.getElementById('noResults');
+
+  searchInput.addEventListener('input', () => {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    contactItems.forEach((item) => {
+      const name = item.querySelector('.contact-name').textContent.toLowerCase();
+      const matches = name.includes(query);
+      item.classList.toggle('hidden', !matches);
+      if (matches) visibleCount++;
+    });
+
+    noResults.classList.toggle('hidden', visibleCount !== 0);
+  });
+</script>

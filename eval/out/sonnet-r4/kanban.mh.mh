@@ -1,0 +1,29 @@
+=Card
+  .card.col.gap2.p3
+    .medium $1
+    .row.between
+      span.chip $2
+      .circle.size32px.row.center.bg-blue1.xs.bold $3
+
+=ColumnHead
+  .row.between.items-center
+    .semibold $1
+    span.chip.bg-gray2 $2
+
+.row.gap4.p4.overflow-x-auto
+  .col.gap3.minw260px
+    ColumnHead To do | 3
+    Card Design landing hero | UI | AL
+    Card Set up CI pipeline | DevOps | JK
+    Card Write onboarding copy | Content | BM
+
+  .col.gap3.minw260px
+    ColumnHead In progress | 2
+    Card Build auth flow | Backend | RS
+    Card Refactor kanban board | Frontend | BM
+
+  .col.gap3.minw260px
+    ColumnHead Done | 3
+    Card Fix login bug | Bug | AL
+    Card API docs draft | Docs | JK
+    Card Update dependencies | Chore | RS

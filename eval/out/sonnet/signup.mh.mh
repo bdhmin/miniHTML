@@ -1,0 +1,22 @@
+div.fixed.hidden{inset: 0}.bg-black{opacity:0.5}
+  
+div.fixed{inset: 0}.row.center.middle.p4
+  div.card.w400.maxw640px.bg-white.round-lg.shadow-lg.p6.relative
+    button.ghost.circle.size8.row.center.middle{position: absolute; top: 1rem; right: 1rem} ×
+    h2.xl.bold.mb1 Create your account
+    p.muted.sm.mb6 Sign up in seconds to start using the app.
+    form.col.gap4
+      div.col.gap1
+        label.sm.medium@for=name Name
+        input.field#name[type=text] Jane Doe
+      div.col.gap1
+        label.sm.medium@for=email Email
+        input.field#email[type=email] you@example.com
+      div.col.gap1
+        label.sm.medium@for=password Password
+        input.field#password[type=password] Create a password
+      label.row.gap2.sm.muted[type=checkbox]
+        input[type=checkbox]
+        - I agree to the **Terms of Service**
+      button.primary.full.mt2[type=submit] Sign up
+    p.sm.muted.center.mt6 Already have an account? [Log in](/login)

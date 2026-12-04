@@ -1,0 +1,26 @@
+! Acme — notes for teams
+header container between py6
+  @/ row2 bold
+    span size24px circle bg-accent
+    | Acme
+  nav row6 hint
+    @/docs Docs
+    @/changelog Changelog
+    @/login btn Log in
+main container py24 center text-center stack6
+  chip New · Shared notebooks
+  # 5xl tight balance maxw640px Notes your whole team can *find*.
+  xl muted prose Write in one place, link any page to any other, and search everything your team has written.
+  row3
+    @/start primary Get started
+    @/demo ghost Watch the demo →
+  fit60 gap4 full mt12 left
+    card stack2
+      ### One place
+      hint Meeting notes, specs and plans side by side.
+    card stack2
+      ### Linked
+      hint Type two brackets to link any page.
+    card stack2
+      ### Searchable
+      hint Every word, every page, in under a second.

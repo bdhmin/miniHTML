@@ -1,0 +1,89 @@
+! Analytics
+=Stat
+  card stack1
+    hint $1
+    row2 baseline wrap
+      span 3xl bold $2
+      span sm medium $4 $3
+=Bar
+  stack1 end grow h-full
+    {height: $1%} round-sm bg-accent hover:bg-blue7 ease [title="$2: $$1k"]
+    span xs faint text-center $2
+=Nav
+  @#$2 row3 px3 py2 round sm hover:bg-gray1 $1
+=Share
+  stack1
+    between
+      | $1
+      span medium $2%
+    h8px pill bg-gray2 clip
+      h-full pill bg-accent {width: $2%}
+=Order
+  tr
+    - $1
+    - $2
+    - $3
+    td
+      chip xs bg-$51 $5 $4
+    - $6
+
+flex min-h-screen bg-sunk
+  aside hidden lg:stack6 w220px shrink0 p4 br bg-surface
+    row2 bold
+      span size24px round bg-accent
+      | Northwind
+    nav stack1
+      Nav Overview | overview
+      Nav Reports | reports
+      Nav Customers | customers
+      Nav Products | products
+      Nav Settings | settings
+  main grow minw0 stack6 p4 md:p8
+    between wrap gap3
+      stack1
+        # Overview
+        hint Last updated 5 minutes ago
+      div.tabs p1 round bg-gray1 sm
+        div row1
+          button ghost sm selected:bg-white selected:shadow-sm 7 days
+          button ghost sm selected:bg-white selected:shadow-sm [aria-selected=true] 30 days
+          button ghost sm selected:bg-white selected:shadow-sm 12 months
+    grid cols2 lg:cols4 gap4
+      Stat Revenue | $48.2k | +12% | green
+      Stat Orders | 1,284 | +4% | green
+      Stat New customers | 316 | −3% | red
+      Stat Refund rate | 1.2% | −0.4% | green
+    grid md:cols3 gap4
+      card md:span2 stack4
+        between
+          ### Revenue by week
+          hint In thousands of dollars
+        row2 md:row3 h200px pt4
+          Bar 42 | W1
+          Bar 55 | W2
+          Bar 48 | W3
+          Bar 61 | W4
+          Bar 70 | W5
+          Bar 66 | W6
+          Bar 82 | W7
+          Bar 90 | W8
+      card stack4
+        ### Top channels
+        stack3 sm
+          Share Search | 46
+          Share Direct | 28
+          Share Social | 17
+          Share Email | 9
+    card p0 clip
+      between px6 py4 bb
+        ### Recent orders
+        @#orders sm View all
+      scroll
+        table sm nowrap
+          thead bg-sunk muted
+            - Order | Customer | Date | Status | Total
+          tbody
+            Order #2087 | Ada Lovelace | Dec 3 | Paid | green | $120.00
+            Order #2086 | Alan Turing | Dec 3 | Pending | amber | $64.50
+            Order #2085 | Grace Hopper | Dec 2 | Paid | green | $310.00
+            Order #2084 | Edsger Dijkstra | Dec 1 | Refunded | red | $18.00

@@ -1,0 +1,9 @@
+button danger [opens=#confirm] Delete account
+dialog#confirm
+  scrim
+    card stack4 maxw384px
+      ## Delete your account?
+      p muted This will permanently remove your account and all of your data. This can't be undone.
+      row2 end
+        button [closes] Cancel
+        button danger [removes=#confirm] Yes, delete

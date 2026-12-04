@@ -1,0 +1,7 @@
+[
+  { "id": "dashboard", "prompt": "An analytics dashboard for an online store: a sidebar, four KPI cards, a bar chart of revenue by week, a list of top channels, and a table of recent orders with coloured status tags." },
+  { "id": "kanban", "prompt": "A kanban board for a product launch: four columns (To do, In progress, Review, Done) with two or three cards each showing a title, a tag and an assignee. Each column can add a card." },
+  { "id": "inbox", "prompt": "An email inbox: a folder sidebar with counts, a searchable message list, and the open message with a reply box." },
+  { "id": "landing", "prompt": "A landing page for a note-taking app: a nav bar, a hero with a headline and two buttons, three feature cards, a pricing section with three plans, and a footer." },
+  { "id": "music", "prompt": "A music player: the album art and the playing track with a progress bar and controls, and the up-next queue beside it." }
+]

@@ -1,0 +1,12 @@
+card p0 clip
+  between px6 py4 bb
+    ## lg Recent orders
+    chip 24 this week
+  table sm
+    thead bg-sunk muted
+      - Order | Customer | Status | Total
+    tbody
+      - #1042 | Ada Lovelace | Paid | $120.00
+      - #1041 | Alan Turing | Pending | $64.50
+      - #1040 | Grace Hopper | Paid | $310.00
+      - #1039 | Edsger Dijkstra | Refunded | $18.00

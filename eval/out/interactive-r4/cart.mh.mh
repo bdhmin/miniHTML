@@ -1,0 +1,36 @@
+card stack4 maxw384px mx-auto
+  ## Your cart
+  div#cart stack3
+    div.item between [data-price=4]
+      span Coffee
+      row2
+        button.dec [type=button] −
+        span.qty w32px text-center 1
+        button.inc [type=button] +
+      span muted sm $4
+    div.item between [data-price=3]
+      span Bagel
+      row2
+        button.dec [type=button] −
+        span.qty w32px text-center 1
+        button.inc [type=button] +
+      span muted sm $3
+  div bt pt3 semibold#total Total: $7
+script
+  function update() {
+    let t = 0;
+    $$('#cart .item').forEach(i => {
+      t += Number(i.dataset.price) * Number(i.querySelector('.qty').textContent);
+    });
+    $('#total').textContent = 'Total: $' + t;
+  }
+  on('.inc', 'click', (e, el) => {
+    const q = (el || e.target).closest('.item').querySelector('.qty');
+    q.textContent = Number(q.textContent) + 1;
+    update();
+  });
+  on('.dec', 'click', (e, el) => {
+    const q = (el || e.target).closest('.item').querySelector('.qty');
+    q.textContent = Math.max(0, Number(q.textContent) - 1);
+    update();
+  });

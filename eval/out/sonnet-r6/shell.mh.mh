@@ -1,0 +1,38 @@
+flex h-screen
+  aside#sidebar stack6 w240px p4 border bg-surface
+    row2 px2
+      avatar size32px bg-accent white M
+      bold lg Marble
+    nav stack1
+      @/ row3 px3 py2 round muted hover:bg-sunk
+        span 🏠
+        span Home
+      @/projects row3 px3 py2 round bg-blue1 accent semibold [aria-current=page]
+        span 📁
+        span Projects
+      @/tasks row3 px3 py2 round muted hover:bg-sunk
+        span ✅
+        span Tasks
+      @/calendar row3 px3 py2 round muted hover:bg-sunk
+        span 📅
+        span Calendar
+      @/reports row3 px3 py2 round muted hover:bg-sunk
+        span 📊
+        span Reports
+      @/settings row3 px3 py2 round muted hover:bg-sunk
+        span ⚙️
+        span Settings
+  div.main col grow
+    header between px6 py3 bb bg-surface
+      input:search[name=q] maxw360px Search projects | Search projects…
+      row3
+        span 🔔
+        avatar size32px bg-blue1 JK
+    main grow center bg-sunk p8
+      stack4 text-center maxw400px
+        div mx-auto size120px round-lg bg-blue1 center {font-size: 48px}
+          | 📂
+        ## No projects yet
+        p muted Create your first project to start organizing tasks, files and teammates in one place.
+        div
+          primary New project

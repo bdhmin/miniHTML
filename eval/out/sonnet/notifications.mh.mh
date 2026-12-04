@@ -1,0 +1,26 @@
+=Notif $1 $2 $3 $4 $5
+  .row.gap3.p3.border-b.relative
+    .row.center.middle.circle.size10.text-white.bold.shrink-0.mono{background: $2}
+      - $1
+    .col.gap1.grow
+      p.sm.ink.m0
+        **$3** $4 **$5**
+      span.xs.muted $6
+    slot
+
+div.card.maxw480px.mx-auto.p0.round-lg.shadow.clip
+  .row.between.middle.p4.border-b
+    h2.lg.bold.m0 Notifications
+    a.sm.accent.pointer@# Mark all as read
+
+  Notif JC #6366f1 Jamie Chen shared the document with you Q3 Roadmap.pdf
+    span.xs.absolute{top: 14px right: 14px}
+      .circle.size2.bg-blue5
+
+  Notif MP #ec4899 Maria Perez commented on Design Spec.docx
+    span.xs.absolute{top: 14px right: 14px}
+      .circle.size2.bg-blue5
+
+  Notif AL #10b981 Alex Lee approved Budget Sheet.xlsx
+  Notif SK #f59e0b Sara Kim mentioned you in Meeting Notes.md
+  Notif TR #06b6d4 Tom Rivera uploaded a new version of Product Brief.pdf

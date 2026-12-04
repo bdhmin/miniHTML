@@ -1,0 +1,37 @@
+.col.gap4.p6.maxw480px.mx-auto
+  h2.lg.bold Shopping Cart
+  .col.gap2#cart
+    .row.between.p3.card[data-price=4]
+      span.medium Coffee
+      .row.gap2.center
+        button.ghost.circle.size32px[data-qty=-1] −
+        span.qty.w32px.text-center 1
+        button.ghost.circle.size32px[data-qty=1] +
+    .row.between.p3.card[data-price=3]
+      span.medium Bagel
+      .row.gap2.center
+        button.ghost.circle.size32px[data-qty=-1] −
+        span.qty.w32px.text-center 1
+        button.ghost.circle.size32px[data-qty=1] +
+  .row.between.pt4.bt
+    span.bold Total
+    span.bold#total $7
+
+  script
+    function updateTotal() {
+      let total = 0;
+      $$('#cart > div').forEach(row => {
+        const price = parseFloat(row.dataset.price);
+        const qty = parseInt(row.querySelector('.qty').textContent);
+        total += price * qty;
+      });
+      $('#total').textContent = '$' + total;
+    }
+    on('[data-qty]', 'click', e => {
+      const row = e.target.closest('.card');
+      const qtyEl = row.querySelector('.qty');
+      let qty = parseInt(qtyEl.textContent) + parseInt(e.target.dataset.qty);
+      if (qty < 0) qty = 0;
+      qtyEl.textContent = qty;
+      updateTotal();
+    });

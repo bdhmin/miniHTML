@@ -1,0 +1,29 @@
+section.py16.px6
+  .maxw640px.mx-auto.center
+    h2.4xl.bold FAQ
+    p.lg.muted.mt2 Everything you need to know before you get started
+
+  .maxw640px.mx-auto.mt10.col.gap3
+    details.card.p4
+      summary.semibold.pointer What is included in the free plan?
+      p.muted.mt2 The free plan includes core features, up to three projects, and community support. No credit card required.
+
+    details.card.p4
+      summary.semibold.pointer Can I change my plan later?
+      p.muted.mt2 Yes, you can upgrade or downgrade at any time from your billing settings. Changes take effect immediately.
+
+    details.card.p4
+      summary.semibold.pointer Do you offer refunds?
+      p.muted.mt2 We offer a full refund within 14 days of purchase if you're not satisfied, no questions asked.
+
+    details.card.p4
+      summary.semibold.pointer Is my data secure?
+      p.muted.mt2 All data is encrypted in transit and at rest, and we run regular third-party security audits.
+
+    details.card.p4
+      summary.semibold.pointer How do I contact support?
+      p.muted.mt2 You can reach our support team via email or live chat, available Monday through Friday, 9am to 6pm.
+
+  p.center.mt10.muted
+    | Still have questions? 
+    a.accent.semibold@mailto:support@example.com Contact us

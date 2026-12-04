@@ -1,0 +1,26 @@
+article.container.maxw720px.mx-auto.py12
+  span.chip.accent.uppercase.xs.bold Design Systems
+  h1.4xl.bold.mt4 Building Interfaces That Age Well
+
+  .row.gap3.mt6
+    img.circle.size48px@https://i.pravatar.cc/96?u=author Author avatar
+    .col
+      span.semibold.sm Brian Min
+      span.xs.muted September 22, 2026
+
+  .row.gap2.mt5
+    span.chip.sm Frontend
+    span.chip.sm Design
+    span.chip.sm Engineering
+
+  p.lg.mt8.relaxed
+    span Most design systems are born with good intentions and die under the weight of exceptions. Every one-off component, every override buried in a stylesheet, every "just this once" decision compounds until the system stops feeling like a system at all. **The teams that avoid this fate treat constraints as a feature, not a limitation.** They accept that saying no to a variant today is what keeps the whole thing coherent a year from now.
+
+  blockquote.border-l4.pl6.py2.my8.italic.lg.muted
+    | "A design system isn't a component library — it's a set of decisions you no longer have to make."
+
+  p.lg.mt6.relaxed
+    | This is why documentation matters as much as the code itself. A well-written guideline explains not just what to do, but why the alternative was rejected. Teams that skip this step end up relitigating the same arguments every quarter. For a deeper look at how documentation shapes team behavior, see [this piece on writing culture](/blog/writing-culture).
+
+  p.lg.mt6.relaxed
+    | In the end, the interfaces that age well are rarely the most novel ones. They're the ones built on a small, well-understood vocabulary — spacing, color, type — applied with discipline. That discipline is invisible to users, but it's the difference between a product that feels considered and one that feels assembled.

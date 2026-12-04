@@ -1,0 +1,40 @@
+.container.py12
+  h2.2xl.bold.text-center.mb8 Compare plans
+  table.w100%
+    thead
+      tr
+        th.text-left.p4 Feature
+        th.text-center.p4 Starter
+        th.text-center.p4.bg-accent/10.round-lg Pro
+        th.text-center.p4 Enterprise
+    tbody
+      tr.bt
+        td.p4.muted Projects
+        td.p4.text-center 3
+        td.p4.text-center.bold.bg-accent/10 Unlimited
+        td.p4.text-center Unlimited
+      tr.bt
+        td.p4.muted Storage
+        td.p4.text-center 5 GB
+        td.p4.text-center.bold.bg-accent/10 100 GB
+        td.p4.text-center Custom
+      tr.bt
+        td.p4.muted Custom domains
+        td.p4.text-center.ok.lg ✓
+        td.p4.text-center.ok.lg.bold.bg-accent/10 ✓
+        td.p4.text-center.ok.lg ✓
+      tr.bt
+        td.p4.muted SSO
+        td.p4.text-center.faint —
+        td.p4.text-center.ok.lg.bg-accent/10 ✓
+        td.p4.text-center.ok.lg ✓
+      tr.bt
+        td.p4.muted Audit log
+        td.p4.text-center.faint —
+        td.p4.text-center.faint.bg-accent/10 —
+        td.p4.text-center.ok.lg ✓
+      tr.bt.bb
+        td.p4.muted Priority support
+        td.p4.text-center.faint —
+        td.p4.text-center.ok.lg.bg-accent/10 ✓
+        td.p4.text-center.ok.lg ✓

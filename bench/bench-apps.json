@@ -1,0 +1,170 @@
+{
+ "tokenizer": "o200k_base",
+ "rows": [
+  {
+   "example": "01-inbox",
+   "mini": 722,
+   "tailwind": 2974,
+   "css": 3719,
+   "inline": 5821,
+   "est": {
+    "mini": 774,
+    "tailwind": 3250,
+    "css": 3981,
+    "inline": 6204
+   },
+   "claude": {
+    "mini": 1121,
+    "tailwind": 4723,
+    "css": 5257,
+    "inline": 8050
+   }
+  },
+  {
+   "example": "02-kanban",
+   "mini": 416,
+   "tailwind": 5258,
+   "css": 4523,
+   "inline": 11403,
+   "est": {
+    "mini": 437,
+    "tailwind": 5537,
+    "css": 4799,
+    "inline": 11891
+   },
+   "claude": {
+    "mini": 628,
+    "tailwind": 8469,
+    "css": 6286,
+    "inline": 14975
+   }
+  },
+  {
+   "example": "03-dashboard",
+   "mini": 761,
+   "tailwind": 3350,
+   "css": 4141,
+   "inline": 6151,
+   "est": {
+    "mini": 768,
+    "tailwind": 3500,
+    "css": 4320,
+    "inline": 6455
+   },
+   "claude": {
+    "mini": 1118,
+    "tailwind": 5104,
+    "css": 5742,
+    "inline": 8179
+   }
+  },
+  {
+   "example": "04-chat",
+   "mini": 563,
+   "tailwind": 2727,
+   "css": 3669,
+   "inline": 5054,
+   "est": {
+    "mini": 571,
+    "tailwind": 2951,
+    "css": 3908,
+    "inline": 5345
+   },
+   "claude": {
+    "mini": 844,
+    "tailwind": 4292,
+    "css": 5158,
+    "inline": 6854
+   }
+  },
+  {
+   "example": "05-docs",
+   "mini": 793,
+   "tailwind": 2326,
+   "css": 3588,
+   "inline": 3896,
+   "est": {
+    "mini": 809,
+    "tailwind": 2474,
+    "css": 3754,
+    "inline": 4111
+   },
+   "claude": {
+    "mini": 1204,
+    "tailwind": 3518,
+    "css": 5011,
+    "inline": 5280
+   }
+  },
+  {
+   "example": "06-product",
+   "mini": 703,
+   "tailwind": 2561,
+   "css": 3859,
+   "inline": 4462,
+   "est": {
+    "mini": 724,
+    "tailwind": 2773,
+    "css": 4106,
+    "inline": 4761
+   },
+   "claude": {
+    "mini": 1069,
+    "tailwind": 4010,
+    "css": 5466,
+    "inline": 6140
+   }
+  },
+  {
+   "example": "07-calendar",
+   "mini": 748,
+   "tailwind": 4624,
+   "css": 4884,
+   "inline": 8479,
+   "est": {
+    "mini": 751,
+    "tailwind": 4831,
+    "css": 5062,
+    "inline": 8878
+   },
+   "claude": {
+    "mini": 1095,
+    "tailwind": 6947,
+    "css": 6744,
+    "inline": 11141
+   }
+  },
+  {
+   "example": "08-calculator",
+   "mini": 551,
+   "tailwind": 1578,
+   "css": 1859,
+   "inline": 2832,
+   "est": {
+    "mini": 569,
+    "tailwind": 1655,
+    "css": 1951,
+    "inline": 2961
+   },
+   "claude": {
+    "mini": 767,
+    "tailwind": 2437,
+    "css": 2541,
+    "inline": 3787
+   }
+  }
+ ],
+ "total": {
+  "mini": 5257,
+  "tailwind": 25398,
+  "css": 30242,
+  "inline": 48098
+ },
+ "claude_total": {
+  "mini": 7846,
+  "tailwind": 39500,
+  "css": 42205,
+  "inline": 64406
+ },
+ "estimator_mape": 0.050369772208076986
+}

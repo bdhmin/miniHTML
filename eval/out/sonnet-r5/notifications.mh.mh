@@ -1,0 +1,33 @@
+.card.col.maxw480px
+  .row.between.px4.py3.bb
+    h3.semibold.lg.m0 Notifications
+    a.sm.accent.pointer@# Mark all as read
+  .col
+    .row.gap3.p4.bb[style]{position: relative}
+      .circle.size40px.row.center.bg-blue1.semibold.sm Alex Kim (AK)
+    .circle.size40px.row.center.bg-blue1.semibold.sm AK
+    .col.grow.gap1
+      p.sm.m0 **Alex Kim** commented on **Q3 Roadmap.pdf**
+      span.xs.muted 2m ago
+    .circle.size8px.bg-blue5.round[style]{margin-top: 6px}
+    .row.gap3.p4.bb
+      .circle.size40px.row.center.bg-green1.semibold.sm JT
+      .col.grow.gap1
+        p.sm.m0 **Jordan Tran** shared **Design Specs.fig** with you
+        span.xs.muted 18m ago
+      .circle.size8px.bg-blue5.round[style]{margin-top: 6px}
+    .row.gap3.p4.bb
+      .circle.size40px.row.center.bg-purple1.semibold.sm MC
+      .col.grow.gap1
+        p.sm.m0 **Maria Chen** approved **Budget Proposal.xlsx**
+        span.xs.muted 1h ago
+    .row.gap3.p4.bb
+      .circle.size40px.row.center.bg-orange1.semibold.sm SP
+      .col.grow.gap1
+        p.sm.m0 **Sam Patel** mentioned you in **Sprint Notes.docx**
+        span.xs.muted 3h ago
+    .row.gap3.p4
+      .circle.size40px.row.center.bg-red1.semibold.sm RL
+      .col.grow.gap1
+        p.sm.m0 **Riley Lopez** requested access to **Client Contract.pdf**
+        span.xs.muted Yesterday

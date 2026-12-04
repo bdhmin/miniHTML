@@ -1,0 +1,22 @@
+section py12 px6
+  div stack10 maxw720px mx-auto
+    div stack2 text-center
+      # Frequently asked questions
+      p muted lg Everything you need to know about plans, billing, and getting started.
+    div stack0 bt
+      details bb py4
+        summary pointer semibold lg How do I get started?
+        p muted mt2 Create a free account, invite your team, and start your first project in minutes. No credit card is required, and our setup guide walks you through each step.
+      details bb py4
+        summary pointer semibold lg Can I change plans later?
+        p muted mt2 Yes. You can upgrade or downgrade at any time from your billing settings. Changes take effect immediately and charges are prorated.
+      details bb py4
+        summary pointer semibold lg What payment methods do you accept?
+        p muted mt2 We accept all major credit cards, as well as bank transfers on annual plans. Invoices are emailed automatically after each payment.
+      details bb py4
+        summary pointer semibold lg Is my data secure?
+        p muted mt2 Absolutely. Data is encrypted in transit and at rest, backed up daily, and stored in SOC 2 compliant data centers. You can export or delete your data whenever you like.
+      details bb py4
+        summary pointer semibold lg Do you offer refunds?
+        p muted mt2 If you're not happy within the first 30 days, contact us and we'll refund your payment in full, no questions asked.
+    p text-center muted Still have questions? [Contact our support team](/contact) and we'll be happy to help.

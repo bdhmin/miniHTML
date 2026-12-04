@@ -1,0 +1,10 @@
+form@/login[method=post] card stack4 maxw384px mx-auto mt16
+  # Welcome back
+  hint Sign in to continue to **Acme**.
+  input:email[name=email required] Email | you@example.com
+  input:password[name=password required] Password |
+  between sm
+    input:checkbox[name=remember] Remember me
+    @/forgot Forgot password?
+  button:submit primary full Sign in
+  hint text-center No account? [Create one](/signup)

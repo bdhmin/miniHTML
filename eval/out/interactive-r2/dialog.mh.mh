@@ -1,0 +1,8 @@
+button.btn.danger[opens=#delete-dialog] Delete account
+dialog#delete-dialog
+  .card.col.gap4.maxw480px
+    h3.lg.bold Delete your account?
+    p.sm.muted This will permanently delete your account and all associated data. This action cannot be undone.
+    .row.gap2.end
+      button.ghost[closes] Cancel
+      button.danger Yes, delete

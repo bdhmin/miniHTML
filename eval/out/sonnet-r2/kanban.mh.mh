@@ -1,0 +1,50 @@
+.row.gap4.p4.bg-sunk{overflow-x: auto}
+  .col.gap3.minw280px.maxw320px
+    .row.between.p3.bg-surface.round.shadow
+      span.semibold To do
+      span.chip.bg-gray2 3
+    .card.col.gap3
+      .semibold Design login screen
+      span.chip.bg-blue1.blue7 UX
+      .row.end
+        .circle.size8.row.center.bg-blue1.xs.bold JK
+    .card.col.gap3
+      .semibold Set up CI pipeline
+      span.chip.bg-purple1.purple7 DevOps
+      .row.end
+        .circle.size8.row.center.bg-purple1.xs.bold AL
+    .card.col.gap3
+      .semibold Write onboarding docs
+      span.chip.bg-green1.green7 Docs
+      .row.end
+        .circle.size8.row.center.bg-green1.xs.bold MT
+
+  .col.gap3.minw280px.maxw320px
+    .row.between.p3.bg-surface.round.shadow
+      span.semibold In progress
+      span.chip.bg-gray2 2
+    .card.col.gap3
+      .semibold Build kanban board UI
+      span.chip.bg-yellow1.yellow7 Frontend
+      .row.end
+        .circle.size8.row.center.bg-yellow1.xs.bold BD
+    .card.col.gap3
+      .semibold API rate limiting
+      span.chip.bg-red1.red7 Backend
+      .row.end
+        .circle.size8.row.center.bg-red1.xs.bold JK
+
+  .col.gap3.minw280px.maxw320px
+    .row.between.p3.bg-surface.round.shadow
+      span.semibold Done
+      span.chip.bg-gray2 2
+    .card.col.gap3
+      .semibold Fix login redirect bug
+      span.chip.bg-gray2.gray7 Bug
+      .row.end
+        .circle.size8.row.center.bg-gray2.xs.bold AL
+    .card.col.gap3
+      .semibold Upgrade dependencies
+      span.chip.bg-teal1.teal7 Chore
+      .row.end
+        .circle.size8.row.center.bg-teal1.xs.bold MT

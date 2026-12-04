@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniHTML playground</title>
+<style>
+  :root { --paper: #f5f3ee; --card: #fff; --ink: #1b1a17; --muted: #6f6a60; --line: #e2ddd2; --mini: #b4612a; --tw: #4f6d8a; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { display: grid; grid-template-rows: auto auto 1fr; grid-template-columns: minmax(0, 1fr); height: 100dvh; }
+  header { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; padding: 16px 20px 8px; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  h1 em { font-style: normal; color: var(--mini); }
+  header p { margin: 0; color: var(--muted); }
+  header a { color: inherit; }
+  .bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 0 20px 12px; }
+  .bar button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .count { margin-left: auto; font: 13px var(--mono); color: var(--muted); white-space: nowrap; }
+  .count b { color: var(--mini); }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 12px; padding: 0 20px 20px; min-height: 0; }
+  .pane { display: grid; grid-template-rows: auto 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; min-height: 0; }
+  .pane > div:first-child { display: flex; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 600; }
+  .pane > div:first-child span { margin-left: auto; font-weight: 400; color: var(--muted); }
+  textarea { width: 100%; height: 100%; border: 0; resize: none; padding: 12px 14px; font: 13px/1.55 var(--mono); color: var(--ink); background: #fffdf9; outline: none; tab-size: 2; }
+  iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+  .tabs button { font: inherit; font-size: 12px; padding: 2px 8px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; }
+  .tabs button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+  pre.out { margin: 0; padding: 12px 14px; font: 12px/1.5 var(--mono); overflow: auto; white-space: pre; }
+  .diag { font: 12px var(--mono); color: #9a5b00; padding: 6px 12px; border-top: 1px solid var(--line); max-height: 6em; overflow: auto; }
+  .diag:empty { display: none; }
+  .right { display: grid; grid-template-rows: auto 1fr auto; }
+  @media (max-width: 760px) { main { grid-template-columns: minmax(0, 1fr); grid-template-rows: 40dvh 60dvh; } body { height: auto; } .count { white-space: normal; margin-left: 0; flex-basis: 100%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mini<em>HTML</em> playground</h1>
+  <p>HTML spelled for the tokenizer. Edit on the left; the page compiles as you type. <a href="https://github.com/bdhmin/minihtml">GitHub</a></p>
+</header>
+<div class="bar" id="picks">
+  <span class="count" id="count"></span>
+</div>
+<main>
+  <section class="pane">
+    <div>MiniHTML <span id="lines"></span></div>
+    <textarea id="src" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="MiniHTML source"></textarea>
+  </section>
+  <section class="pane right">
+    <div class="tabs"><button data-view="page" aria-pressed="true">Page</button><button data-view="css">HTML + CSS</button><button data-view="tailwind">HTML + Tailwind</button><span id="err"></span></div>
+    <div id="view"><iframe id="frame" title="Compiled page" sandbox="allow-scripts allow-forms allow-modals"></iframe></div>
+    <div class="diag" id="diag"></div>
+  </section>
+</main>
+<script src="../scripts/minihtml.js"></script>
+<script>
+const M = window.MiniHTML;
+const EXAMPLES = [
+  ['Sign in', '../examples/04-login.mh'], ['Pricing', '../examples/03-pricing.mh'], ['Landing', '../examples/06-hero.mh'],
+  ['Inbox', '../examples/apps/01-inbox.mh'], ['Kanban', '../examples/apps/02-kanban.mh'], ['Dashboard', '../examples/apps/03-dashboard.mh'],
+  ['Chat', '../examples/apps/04-chat.mh'], ['Docs', '../examples/apps/05-docs.mh'], ['Product', '../examples/apps/06-product.mh'],
+  ['Calendar', '../examples/apps/07-calendar.mh'], ['Calculator', '../examples/apps/08-calculator.mh'],
+];
+const $ = s => document.querySelector(s);
+const src = $('#src'), frame = $('#frame'), view = $('#view');
+let mode = 'page', timer = 0;
+const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+function run() {
+  const r = M.compile(src.value);
+  const tw = M.compile(src.value, { mode: 'tailwind' });
+  const a = M.countTokens(src.value), b = M.countTokens(tw.html);
+  $('#count').innerHTML = `≈ <b>${a.toLocaleString()}</b> tokens of MiniHTML · ≈ ${b.toLocaleString()} as HTML + Tailwind · <b>${b ? Math.round(100 - a / b * 100) : 0}%</b> fewer`;
+  $('#lines').textContent = src.value.split('\n').length + ' lines';
+  $('#diag').textContent = r.diagnostics.map(d => `line ${d.line}: ${d.level}: ${d.msg}`).join('\n');
+  if (mode === 'page') {
+    if (!view.contains(frame)) { view.textContent = ''; view.append(frame); }
+    const page = r.html.startsWith('<!doctype') ? r.html : `<!doctype html><meta charset="utf-8"><style>body{margin:0;padding:24px;font-family:ui-sans-serif,system-ui,sans-serif}</style>${r.html}`;
+    frame.srcdoc = page;
+  } else view.innerHTML = `<pre class="out">${esc(mode === 'css' ? r.html : tw.html)}</pre>`;
+}
+src.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(run, 250); });
+src.addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  e.preventDefault();
+  const { selectionStart: a, selectionEnd: b, value } = src;
+  src.value = value.slice(0, a) + '  ' + value.slice(b);
+  src.selectionStart = src.selectionEnd = a + 2;
+  run();
+});
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  mode = b.dataset.view;
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  run();
+}));
+async function load(i) {
+  const [, url] = EXAMPLES[i];
+  src.value = await (await fetch(url)).text();
+  document.querySelectorAll('#picks button').forEach((x, k) => x.setAttribute('aria-pressed', String(k === i)));
+  history.replaceState(null, '', '#' + EXAMPLES[i][0].toLowerCase());
+  run();
+}
+EXAMPLES.forEach(([name], i) => {
+  const b = document.createElement('button');
+  b.textContent = name;
+  b.addEventListener('click', () => load(i));
+  $('#count').before(b);
+});
+const start = EXAMPLES.findIndex(([n]) => '#' + n.toLowerCase() === location.hash);
+load(start >= 0 ? start : 4);
+</script>
+</body>
+</html>

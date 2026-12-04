@@ -1,0 +1,44 @@
+card stack4 maxw480px mx-auto
+  # Contacts
+  input:search[name=q] [filters=#contacts] Search contacts
+  ul#contacts stack1
+    li row3 py2 bb
+      avatar size40px bg-blue1 AL
+      div
+        medium Ada Lovelace
+        hint ada.lovelace@example.com
+    li row3 py2 bb
+      avatar size40px bg-blue1 AT
+      div
+        medium Alan Turing
+        hint alan.turing@example.com
+    li row3 py2 bb
+      avatar size40px bg-blue1 GH
+      div
+        medium Grace Hopper
+        hint grace.hopper@example.com
+    li row3 py2 bb
+      avatar size40px bg-blue1 LT
+      div
+        medium Linus Torvalds
+        hint linus.torvalds@example.com
+    li row3 py2 bb
+      avatar size40px bg-blue1 MH
+      div
+        medium Margaret Hamilton
+        hint margaret.hamilton@example.com
+    li row3 py2 bb
+      avatar size40px bg-blue1 TB
+      div
+        medium Tim Berners-Lee
+        hint tim.berners-lee@example.com
+    li row3 py2 bb
+      avatar size40px bg-blue1 BL
+      div
+        medium Barbara Liskov
+        hint barbara.liskov@example.com
+    li row3 py2 bb
+      avatar size40px bg-blue1 DR
+      div
+        medium Dennis Ritchie
+        hint dennis.ritchie@example.com

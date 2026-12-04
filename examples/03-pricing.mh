@@ -1,0 +1,25 @@
+=Plan
+  card stack4
+    ### $1
+    p
+      span 4xl bold $2
+      span muted /month
+    ul stack2 sm
+      slot
+    button full Choose $1
+
+section container py16 stack10
+  center text-center stack2
+    ## 4xl bold Pricing
+    muted Start free. Upgrade when your team does.
+  fit48 gap6
+    Plan Hobby | $0
+      - 1 project
+      - Community support
+    Plan Pro | $12
+      - Unlimited projects
+      - Email support
+      - Custom domains
+    Plan Team | $40
+      - Everything in Pro
+      - SSO and audit log

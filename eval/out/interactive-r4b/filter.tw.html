@@ -1,0 +1,85 @@
+<div class="max-w-md mx-auto mt-10 bg-white rounded-xl shadow-md p-6">
+  <h1 class="text-xl font-semibold text-gray-800 mb-4">Contacts</h1>
+  <div class="relative mb-4">
+    <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+    </svg>
+    <input
+      id="contact-search"
+      type="text"
+      placeholder="Search contacts"
+      class="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+    />
+  </div>
+  <ul id="contact-list" class="divide-y divide-gray-100">
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name text-sm font-medium text-gray-800">Ada Lovelace</p>
+        <p class="text-xs text-gray-500">ada.lovelace@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name text-sm font-medium text-gray-800">Alan Turing</p>
+        <p class="text-xs text-gray-500">alan.turing@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name text-sm font-medium text-gray-800">Grace Hopper</p>
+        <p class="text-xs text-gray-500">grace.hopper@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name text-sm font-medium text-gray-800">Linus Torvalds</p>
+        <p class="text-xs text-gray-500">linus.torvalds@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name text-sm font-medium text-gray-800">Margaret Hamilton</p>
+        <p class="text-xs text-gray-500">margaret.hamilton@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name text-sm font-medium text-gray-800">Tim Berners-Lee</p>
+        <p class="text-xs text-gray-500">tim.bernerslee@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name text-sm font-medium text-gray-800">Barbara Liskov</p>
+        <p class="text-xs text-gray-500">barbara.liskov@example.com</p>
+      </div>
+    </li>
+    <li class="contact-item flex items-center justify-between py-3">
+      <div>
+        <p class="contact-name text-sm font-medium text-gray-800">Dennis Ritchie</p>
+        <p class="text-xs text-gray-500">dennis.ritchie@example.com</p>
+      </div>
+    </li>
+  </ul>
+  <p id="no-results" class="hidden text-sm text-gray-400 text-center py-4">No contacts found</p>
+</div>
+
+<script>
+  const searchInput = document.getElementById('contact-search');
+  const items = Array.from(document.querySelectorAll('.contact-item'));
+  const noResults = document.getElementById('no-results');
+
+  searchInput.addEventListener('input', () => {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    items.forEach(item => {
+      const name = item.querySelector('.contact-name').textContent.toLowerCase();
+      const match = name.includes(query);
+      item.classList.toggle('hidden', !match);
+      if (match) visibleCount++;
+    });
+
+    noResults.classList.toggle('hidden', visibleCount !== 0);
+  });
+</script>

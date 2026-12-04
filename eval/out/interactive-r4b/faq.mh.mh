@@ -1,0 +1,7 @@
+stack2 maxw480px mx-auto
+  button between full [toggles] What is Marble? <span>+</span>
+  p [hidden] Documents that are apps.
+  button between full [toggles] Is it free?
+  p [hidden] Yes, for personal use.
+  button between full [toggles] Can I export?
+  p [hidden] Yes, as plain HTML.

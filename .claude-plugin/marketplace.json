@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "minihtml",
+  "owner": { "name": "bdhmin", "url": "https://github.com/bdhmin" },
+  "description": "Install MiniHTML as a Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "minihtml",
+      "source": "./",
+      "description": "Write web pages and UI with about 80% fewer output tokens: one line per element, nothing closes, compiles to plain HTML and CSS.",
+      "license": "MIT",
+      "keywords": ["html", "ui", "tokens", "tailwind", "frontend"]
+    }
+  ]
+}

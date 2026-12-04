@@ -1,0 +1,11 @@
+{
+  "name": "minihtml",
+  "description": "Write web pages and UI with about 80% fewer output tokens: one line per element, nothing closes, compiles to plain HTML and CSS.",
+  "version": "0.3.0",
+  "author": { "name": "bdhmin", "url": "https://github.com/bdhmin" },
+  "homepage": "https://github.com/bdhmin/minihtml",
+  "repository": "https://github.com/bdhmin/minihtml",
+  "license": "MIT",
+  "keywords": ["html", "ui", "tokens", "tailwind", "frontend"],
+  "skills": ["./"]
+}

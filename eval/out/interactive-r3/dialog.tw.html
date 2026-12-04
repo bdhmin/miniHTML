@@ -1,0 +1,79 @@
+<div class="flex items-center justify-center min-h-[200px] p-6">
+  <button
+    id="delete-account-btn"
+    class="px-4 py-2 bg-red-600 text-white text-sm font-medium rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
+  >
+    Delete account
+  </button>
+</div>
+
+<!-- Overlay -->
+<div
+  id="delete-account-overlay"
+  class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4"
+>
+  <!-- Dialog -->
+  <div
+    id="delete-account-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="delete-account-title"
+    class="bg-white rounded-xl shadow-xl w-full max-w-sm p-6"
+  >
+    <h2 id="delete-account-title" class="text-lg font-semibold text-gray-900">
+      Delete your account?
+    </h2>
+    <p class="mt-2 text-sm text-gray-600">
+      This action is permanent and cannot be undone. All your data will be lost.
+    </p>
+    <div class="mt-6 flex justify-end gap-3">
+      <button
+        id="cancel-delete-btn"
+        class="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 rounded-lg hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 transition-colors"
+      >
+        Cancel
+      </button>
+      <button
+        id="confirm-delete-btn"
+        class="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 transition-colors"
+      >
+        Yes, delete
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const deleteBtn = document.getElementById('delete-account-btn');
+  const overlay = document.getElementById('delete-account-overlay');
+  const cancelBtn = document.getElementById('cancel-delete-btn');
+  const confirmBtn = document.getElementById('confirm-delete-btn');
+
+  function openDialog() {
+    overlay.classList.remove('hidden');
+    overlay.classList.add('flex');
+  }
+
+  function closeDialog() {
+    overlay.classList.add('hidden');
+    overlay.classList.remove('flex');
+  }
+
+  deleteBtn.addEventListener('click', openDialog);
+  cancelBtn.addEventListener('click', closeDialog);
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeDialog();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !overlay.classList.contains('hidden')) {
+      closeDialog();
+    }
+  });
+
+  confirmBtn.addEventListener('click', () => {
+    closeDialog();
+    // Hook up account deletion logic here
+  });
+</script>

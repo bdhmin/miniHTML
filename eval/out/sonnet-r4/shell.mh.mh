@@ -1,0 +1,37 @@
+.row.h-screen
+  aside.col.gap1.w240px.bb.p4.bg-surface.border
+    .row.gap2.center.mb6
+      span.xl 🔷
+      span.bold.lg Nimbus
+    a.row.gap3.p3.round.muted@/dashboard
+      span 🏠
+      span Dashboard
+    a.row.gap3.p3.round.bg-blue1.accent.medium@/inbox
+      span 📥
+      span Inbox
+    a.row.gap3.p3.round.muted@/projects
+      span 📁
+      span Projects
+    a.row.gap3.p3.round.muted@/team
+      span 👥
+      span Team
+    a.row.gap3.p3.round.muted@/reports
+      span 📊
+      span Reports
+    a.row.gap3.p3.round.muted@/settings
+      span ⚙️
+      span Settings
+
+  .col.flex
+    .row.between.p4.bb.bg-surface
+      .row.gap2.field.w320px
+        span.muted 🔍
+        input[placeholder="Search..."]
+      .circle.size40px.bg-blue1.row.center.bold accent BM
+
+    .col.center.flex.gap4.p8
+      .circle.size120px.bg-sunk.row.center.faint
+        span.4xl 🗂️
+      h2.xl.semibold No items yet
+      p.muted.text-center Get started by creating your first item to see it appear here.
+      button.primary Create Item

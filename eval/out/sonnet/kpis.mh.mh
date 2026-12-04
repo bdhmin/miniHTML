@@ -1,0 +1,16 @@
+=KPI label | value | change | good
+  div.card.p4.col.gap1
+    span.sm.muted $1
+    span.2xl.bold $2
+    span.sm.semibold[class=$4]
+      slot
+
+div.grid.cols2.md:cols4.gap4
+  KPI Revenue | $48,210 | +12.5% | ok
+    span.ok +12.5%
+  KPI Active users | 3,904 | +4.1% | ok
+    span.ok +4.1%
+  KPI Churn | 2.3% | -0.4% | ok
+    span.ok -0.4%
+  KPI Avg. session | 6m 12s | -8% | danger
+    span.danger -8%

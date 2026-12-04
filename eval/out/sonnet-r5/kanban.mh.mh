@@ -1,0 +1,39 @@
+=Avatar
+  .circle.size28px.row.center.bg-blue1.xs.bold.ink $1
+
+=Card
+  .card.col.gap3.p3
+    .semibold.sm $1
+    .row.between
+      span.chip.xs{background: $3} $2
+      Avatar $4
+
+.flex.gap4.p6.bg-sunk.h-screen{overflow-x: auto}
+  .col.gap3.minw280px
+    .row.between.px2
+      .row.gap2
+        span.semibold To do
+        span.chip.xs.bg-gray1.ink 3
+    .col.gap3
+      Card Design onboarding flow | UX | #dbeafe | JK
+      Card Set up CI pipeline | Infra | #fee2e2 | AL
+      Card Write API docs | Docs | #fef9c3 | BM
+
+  .col.gap3.minw280px
+    .row.between.px2
+      .row.gap2
+        span.semibold In progress
+        span.chip.xs.bg-gray1.ink 2
+    .col.gap3
+      Card Fix login bug | Bug | #fee2e2 | AL
+      Card Refactor auth module | Backend | #dcfce7 | JK
+
+  .col.gap3.minw280px
+    .row.between.px2
+      .row.gap2
+        span.semibold Done
+        span.chip.xs.bg-gray1.ink 3
+    .col.gap3
+      Card Landing page redesign | UX | #dbeafe | BM
+      Card Deploy v2.3 release | Infra | #fee2e2 | JK
+      Card User research summary | Docs | #fef9c3 | AL
