@@ -2,31 +2,31 @@
 =Key
   button xl py2 round-xl [data-k="$1"] $1
 
-min-h-screen flex center p4 bg-gray1
-  card w300px stack4 p5 round-xl shadow-lg
+min-h-screen center p4 bg-gray1
+  card w300px stack4 p5 round-2xl shadow-lg
     stack0 right px2
       p#expr sm faint h20px truncate
       output#out 4xl light truncate 0
     cols4 gap2
-      Key.bg-gray2 C
-      Key.bg-gray2 ±
-      Key.bg-gray2 %
-      Key.bg-amber5.white ÷
+      Key bg-gray2 C
+      Key bg-gray2 ±
+      Key bg-gray2 %
+      Key bg-amber5 white ÷
       Key 7
       Key 8
       Key 9
-      Key.bg-amber5.white ×
+      Key bg-amber5 white ×
       Key 4
       Key 5
       Key 6
-      Key.bg-amber5.white −
+      Key bg-amber5 white −
       Key 1
       Key 2
       Key 3
-      Key.bg-amber5.white +
-      Key.span2 0
+      Key bg-amber5 white +
+      Key span2 0
       Key .
-      Key.bg-accent.white =
+      Key bg-accent white =
 script
   let cur = '0', prev = null, op = null, fresh = true;
   const ops = { '+': (a, b) => a + b, '−': (a, b) => a - b, '×': (a, b) => a * b, '÷': (a, b) => a / b };

@@ -261,8 +261,9 @@ test('marked text under a flex box stays one item', () => {
 });
 test('a list whose items have the layout loses its bullets and indent', () => {
   const r = compile('ul grow\n  li stack1 a\n  li stack1 b');
-  assert.match(r.html, /list-style: none/);
-  assert.match(r.html, /padding-left: 0/);
+  assert.match(r.html, /:where\(ul:has\(> li\[class\], > li > \[class\]\)\) \{ list-style: none; padding-left: 0 \}/);
+  assert.match(compile('ul row3\n  - a').html, /:where\(ul\.row3\) \{ list-style: none/);
+  assert.doesNotMatch(compile('ul\n  - a').html, /list-style/);
 });
 test('a heading may carry an id', () => {
   assert.match(body('## #pricing mt4 Pricing'), /<h2 id="pricing" class="mt4">Pricing<\/h2>/);
@@ -283,7 +284,7 @@ test('HTML written inside text stays HTML, and its classes get CSS', () => {
   assert.match(body('p Use `<b>` for bold, and keep a < b.'), /<code>&lt;b&gt;<\/code> for bold, and keep a &lt; b\./);
 });
 test('a list of styled items has no bullets', () => {
-  assert.match(compile('ul\n  li px4 py3 bb a\n  li px4 py3 bb b').html, /list-style: none/);
+  assert.match(compile('ul\n  li px4 py3 bb a\n  li px4 py3 bb b').html, /:where\(ul:has\([^)]*\)\) \{ list-style: none/);
   assert.doesNotMatch(compile('ul\n  - a\n  - b').html, /list-style: none/);
 });
 test('ghost buttons and chips take the colour around them', () => {
@@ -311,4 +312,17 @@ test('what the races turned up: icon word order, :icons: in HTML and at line sta
 });
 test('a run of style words before a capitalised argument styles the use', () => {
   assert.match(body('=Plan\n  card\n    h3 $1\nPlan bg-gray9 white shadow-lg Pro | x'), /<div class="card bg-gray9 white shadow-lg">\n\s*<h3>Pro<\/h3>/);
+});
+test('a component in a table cell, and a blank line between | lines makes paragraphs', () => {
+  assert.match(body('table\n  tbody\n    - #1 | chip bg-green1 green7 Paid | full refund'), /<td><span class="chip bg-green1 green7">Paid<\/span><\/td>\n\s*<td>full refund<\/td>/);
+  assert.match(body('card\n  | One, which\n  | wraps.\n\n  | Two.'), /<p>One, which wraps\.<\/p>\n\s*<p>Two\.<\/p>/);
+  assert.match(body('p\n  | one\n  | two'), /<p>one two<\/p>/);
+});
+test('relational variants: peer-checked, has-checked, group-hover', () => {
+  const css = compile('label\n  input:radio[name=s] sr\n  span peer-checked:bg-ink 9\nlabel has-checked:ring\n  input:checkbox Remember\nli group\n  span group-hover:ink x').html;
+  assert.match(css, /:checked ~ \.peer-checked\\:bg-ink \{ background: var\(--ink\) \}/);
+  assert.match(css, /\.has-checked\\:ring:has\(:checked\)/);
+  assert.match(css, /\.group:hover \.group-hover\\:ink/);
+  assert.match(css, /<label class="has-checked:ring"><input type="checkbox"> Remember<\/label>/);
+  assert.match(compile('span peer-checked:bg-ink x', { mode: 'tailwind' }).html, /class="\[:checked~&amp;\]:bg-gray-900"/);
 });

@@ -75,7 +75,7 @@ o200k_base and in Claude's own tokenizer. The measurements are in §9.
 | `@url` | a link |
 | `#`, `##` … `######` and a space | a heading, h1 to h6; `## #pricing Pricing` gives it an id |
 | `- ` | an element whose tag the parent implies, with text |
-| `\|` | text only: `\| some words` |
+| `\|` | text only: `\| some words`. Consecutive `\|` lines are one paragraph; a blank line between them starts the next |
 | `<` | raw HTML, passed through verbatim |
 | `=name` | a definition (§6) |
 | `! Title` | *(first line only)* wrap the output in a full page |
@@ -160,7 +160,7 @@ their CSS; inside backticks it is code and is shown as written.
 | parent | a tagless line (`.x`, `card`, `- text`) becomes |
 |---|---|
 | `ul`, `ol`, `menu` | `li` |
-| `table`, `thead`, `tbody`, `tfoot` | `tr`, and `- a \| b \| c` makes the cells too |
+| `table`, `thead`, `tbody`, `tfoot` | `tr`, and `- a \| b \| c` makes the cells too; a cell that starts with `chip`, `tag`, `primary`, `ghost`, `btn`, `avatar` or `icon` holds that component |
 | `tr` | `td`, or `th` inside `thead` |
 | `select`, `optgroup`, `datalist` | `option` |
 | `dl` | `dt` |
@@ -246,6 +246,11 @@ transparency: `bg-black/50`, `bg-accent/10`.
 **Variants** are prefixes and they chain: `hover: focus: active: disabled:
 focus-within: first: last: odd: even: checked: open:` and `sm: md: lg: xl:
 dark: print:`. For example `md:cols3`, `hover:bg-gray1`, `md:hover:shadow`.
+Three read state from elsewhere: `peer-checked:` applies when an earlier
+sibling input is checked (`:checked ~ .x`), so a radio can be drawn as a chip
+with no CSS of its own; `has-checked:` when the element holds a checked input;
+`group-hover:` when an ancestor marked `group` is hovered. In `tailwind` mode
+they become `[:checked~&]:`, `[&:has(:checked)]:` and `group-hover:`.
 
 Utility names are reserved: a page cannot have its own class called `row` or
 `card`. That is the price of not needing a separate style syntax.
@@ -490,6 +495,9 @@ stays HTML. Pages that use `ghost` or `chip` also get the new CSS for them.
 | text with a mark under a flex box split apart | a sentence with inline code under `stack6` became three items | the run is wrapped in one `span` |
 | a list kept its indent when only its items had a layout | an inbox's message list kept 40px of padding | such a list loses bullets and indent |
 | smaller | `## #id Title` put "#id" in the text; an element a script fills warned that it had no text | the heading takes the id; an element with an id may be empty |
+| no component in a table row's shorthand | a status chip in `- a \| b \| c` was printed as text | a cell that starts with `chip` (or another component word) holds it |
+| no way to style a radio drawn as a chip | a size picker needed a raw `input:checked + span` rule | `peer-checked:` and `has-checked:` |
+| `\|` lines could not make paragraphs | an email's paragraphs ran together | a blank line between `\|` lines starts a new paragraph |
 
 Racing the two formats with a model in the loop (`demo/race`, 15 races on
 Claude Opus 5.5 and Sonnet 5.5) and judging the finished pages blind turned

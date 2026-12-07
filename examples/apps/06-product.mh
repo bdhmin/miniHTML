@@ -2,7 +2,7 @@
 =Size
   label
     input:radio[name=size value=$1 required] sr
-    span block py2 border round text-center pointer hover:border-gray5 ease $1
+    span block py2 border round text-center pointer hover:border-gray5 ease peer-checked:bg-gray9 peer-checked:white peer-checked:border-gray9 $1
 =Shot
   button grid center aspect-square round-lg bg-$21 $27 sm medium hover:ring ease [onclick="hero.textContent=this.textContent; hero.className=this.dataset.big"] [data-big="grid center aspect-square round-xl bg-$21 $27 xl medium"] $1
 =Fold
@@ -18,14 +18,14 @@ header container between py4 bb
     @/women Women
     @/sale red Sale
   @/cart row2 sm
-    | Cart
+    icon cart
     span#count chip bg-ink white 0
 main container py8 grid md:cols2 gap8 md:gap12
   stack3
     #hero grid center aspect-square round-xl bg-orange1 orange7 xl medium Side view
     cols4 gap3
       Shot Side view | orange
-      Shot Sole | slate
+      Shot Sole | stone
       Shot On the trail | emerald
       Shot Laces | sky
   stack5
@@ -53,14 +53,12 @@ main container py8 grid md:cols2 gap8 md:gap12
           button:button ghost [onclick="qty.value=Math.max(1,+qty.value-1)"] −
           input#qty[name=qty value=1 readonly] w40px text-center no-border p0
           button:button ghost [onclick="qty.value=+qty.value+1"] +
-        button:submit primary grow py3 Add to cart
+        button:submit primary grow py3 :cart: Add to cart
       p#msg ok sm [hidden] Added to your cart.
     col
       Fold Details | Mesh upper, EVA midsole, 4 mm drop, 280 g in a size 9.
       Fold Shipping and returns | Free shipping over $75. Return unworn shoes within 60 days.
       Fold Care | Rinse off mud and let them air-dry. Keep them away from radiators.
-style
-  input:checked + span { border-color: var(--ink); background: var(--ink); color: white }
 script
   on('#buy', 'submit', e => {
     e.preventDefault();

@@ -39,8 +39,9 @@ flex gap10 px4 md:px8 py10 maxw1200px mx-auto
     stack3
       # 4xl tight Routing
       xl muted Each file in `app/` is a route. Folders nest, and a file named `[id]` matches any segment.
-    h2#files mt4 Files become routes
-    p A request for `/blog/hello` looks for these files, in order, and renders the first that exists:
+    ## #files mt4 Files become routes
+    | A request for `/blog/hello` looks for these files, in order, and renders
+    | the first that exists:
     scroll
       table sm
         thead bg-sunk
@@ -49,20 +50,22 @@ flex gap10 px4 md:px8 py10 maxw1200px mx-auto
           - `app/blog/hello.tsx` | only `/blog/hello`
           - `app/blog/[slug].tsx` | any `/blog/…`
           - `app/[...all].tsx` | everything else
-    h2#params mt4 Reading parameters
-    p The matched segment arrives as a prop. Its name is the file's name without the brackets.
+    ## #params mt4 Reading parameters
+    | The matched segment arrives as a prop. Its name is the file's name
+    | without the brackets.
     pre mono sm p4 round-lg bg-gray9 gray1 scroll
       // app/blog/[slug].tsx
       export default function Post({ params }) {
-        return renderPost(params.slug);
+        return <h1>{params.slug}</h1>;
       }
     row3 top p4 round-lg bg-amber0 border border-amber2 sm
-      span amber7 bold !
+      icon amber7 alert
       stack1
         semibold amber8 Brackets are part of the name
         span amber8 Quote the path in your shell: `touch "app/[slug].tsx"`, or zsh will try to expand it.
-    h2#nested mt4 Nested layouts
-    p A `layout.tsx` wraps every route beside and below it. Layouts keep their state when you move between the pages they wrap.
+    ## #nested mt4 Nested layouts
+    | A `layout.tsx` wraps every route beside and below it. Layouts keep
+    | their state when you move between the pages they wrap.
     grid sm:cols2 gap3 mt8 pt6 bt
       @/docs/layout stack0 p4 border round-lg hover:border-accent ease
         hint ← Previous

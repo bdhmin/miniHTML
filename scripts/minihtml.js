@@ -199,6 +199,8 @@ const WORDS = {
   ease: ['transition: all .15s ease', 'transition', 'box'],
   sr: ['position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap', 'sr-only', 'box'],
   'list-none': ['list-style: none; padding-left: 0', 'list-none pl-0', 'box'],
+  // marks the element a `group-hover:` inside it reads; it has no look of its own
+  group: ['--group: 1', 'group', 'box'],
   // type
   xs: ['font-size: .75rem; line-height: 1rem', 'text-xs', 'type'],
   sm: ['font-size: .875rem; line-height: 1.25rem', 'text-sm', 'type'],
@@ -352,7 +354,14 @@ const PSEUDO = {
   checked: ':checked', open: '[open]',
   // what the behaviour words set, so a tab or a menu button can be styled by it
   selected: '[aria-selected="true"]', expanded: '[aria-expanded="true"]',
+  // state read from somewhere else; `&` is the element itself. `peer-checked:`
+  // styles an element after a checked input (a radio drawn as a chip),
+  // `has-checked:` one that holds a checked input, `group-hover:` one inside
+  // a hovered `group`
+  'peer-checked': ':checked ~ &', 'has-checked': '&:has(:checked)', 'group-hover': '.group:hover &',
 };
+// how Tailwind spells the same variants
+const TW_VARIANT = { focus: 'focus-visible', selected: 'aria-selected', expanded: 'aria-expanded', 'peer-checked': '[:checked~&]', 'has-checked': '[&:has(:checked)]' };
 const MEDIA = {
   sm: '(min-width: 640px)', md: '(min-width: 768px)', lg: '(min-width: 1024px)', xl: '(min-width: 1280px)',
   dark: '(prefers-color-scheme: dark)', print: 'print',
@@ -370,7 +379,7 @@ function utility(name) {
   }
   const a = atom(baseName);
   if (!a) return null;
-  const prefix = parts.map(p => p + ':').join('');
+  const prefix = parts.map(p => (TW_VARIANT[p] || p) + ':').join('');
   const tw = a.tw.split(' ').map(c => prefix + c).join(' ');
   return { name, base: baseName, css: a.css, tw, group: a.group, pseudo, media, pxGuess: a.pxGuess, nested: NESTED[baseName] };
 }
@@ -765,12 +774,14 @@ function lineTree(src) {
   const lines = src.replace(/\r\n?/g, '\n').replace(/\t/g, '  ').split('\n');
   const root = { text: null, indent: -1, kids: [], line: 0 };
   const stack = [root];
+  let blank = false;
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i];
     if (!raw.trim()) {
-      // blank lines only matter inside a raw block
+      // blank lines matter inside a raw block, and between two `|` runs
       const top = stack[stack.length - 1];
       if (top.raw) top.rawLines.push({ indent: 1e9, text: '' });
+      blank = true;
       continue;
     }
     const indent = raw.length - raw.trimStart().length;
@@ -786,11 +797,14 @@ function lineTree(src) {
       node.raw = true; node.rawLines = [];
     }
     // consecutive `| text` lines are one run of prose, so a sentence (or a
-    // **mark**) can wrap across lines the way it does in Markdown
+    // **mark**) can wrap across lines the way it does in Markdown; a blank
+    // line between two runs makes each a paragraph of its own
     const prev = parent.kids[parent.kids.length - 1];
+    const wasBlank = blank;
+    blank = false;
     if (text.startsWith('|') && prev && prev.text.startsWith('|') && !prev.kids.length) {
-      prev.text += ' ' + text.replace(/^\|\s?/, '');
-      continue;
+      if (!wasBlank) { prev.text += ' ' + text.replace(/^\|\s?/, ''); continue; }
+      prev.para = node.para = true;
     }
     parent.kids.push(node);
     stack.push(node);
@@ -990,7 +1004,10 @@ function compile(src, opts = {}) {
   function build(node, parentTag, inHead) {
     const t = node.text;
     const line = node.line;
-    if (t.startsWith('|')) return [{ text: inline(t.replace(/^\|\s?/, '')) }];
+    if (t.startsWith('|')) {
+      const text = { text: inline(t.replace(/^\|\s?/, '')) };
+      return [node.para ? { tag: 'p', attrs: [], classes: [], utils: [], css: [], kids: [text], line } : text];
+    }
     // `:heart: Liked` is text that starts with an icon
     if (/^:[a-z][a-z-]*:(\s|$)/.test(t) && iconName(t.slice(1, t.indexOf(':', 1)))) return [{ text: inline(t) }];
     if (t.startsWith('<')) return [{ raw: t }, ...node.kids.flatMap(k => build(k, parentTag, inHead))];
@@ -1011,7 +1028,11 @@ function compile(src, opts = {}) {
       if (tag === 'tr') {
         const cellTag = inHead ? 'th' : 'td';
         const tr = { tag: 'tr', attrs: [], classes: [], utils: [], css: [], kids: [], line };
-        for (const cell of text.split(/\s\|\s/)) tr.kids.push({ tag: cellTag, attrs: [], classes: [], utils: [], css: [], kids: [{ text: inline(cell.trim()) }], line });
+        // a cell that starts with a component word holds that component:
+        // `- #2087 | Ada | chip bg-green1 green7 Paid | $120`
+        for (const cell of text.split(/\s\|\s/).map(c => c.trim()))
+          tr.kids.push({ tag: cellTag, attrs: [], classes: [], utils: [], css: [], line,
+            kids: /^(chip|tag|primary|ghost|btn|avatar|icon)\s/.test(cell) ? build({ text: cell, kids: [], line }, cellTag, inHead) : [{ text: inline(cell) }] });
         return [tr];
       }
       const el = { tag, attrs: [], classes: [], utils: [], css: [], kids: [], line };
@@ -1203,6 +1224,8 @@ function compile(src, opts = {}) {
     return list.map(n => {
       if (!n.tag) return n;
       n.kids = wrapLabels(n.kids);
+      // a checkbox already inside a label takes no second label of its own
+      if (n.tag === 'label') for (const k of n.kids) if (k.label != null) k.inLabel = true;
       if (n.fieldLabel == null) return n;
       return { tag: 'label', attrs: [], classes: [], utils: [], css: [], kids: [{ text: inline(n.fieldLabel) }, n], line: n.line, use: n.use };
     });
@@ -1282,7 +1305,7 @@ function compile(src, opts = {}) {
     if (n.text != null) return n.text;
     if (n.raw != null) return n.raw;
     const open = `<${n.tag}${attrsOf(n)}>`;
-    if (VOID.has(n.tag)) return n.label != null ? `<label>${open} ${inline(n.label)}</label>` : open;
+    if (VOID.has(n.tag)) return n.label != null ? (n.inLabel ? `${open} ${inline(n.label)}` : `<label>${open} ${inline(n.label)}</label>`) : open;
     return open + n.kids.map(flat).join('') + `</${n.tag}>`;
   }
 
@@ -1344,7 +1367,7 @@ function compile(src, opts = {}) {
       continue;
     }
     for (const v of u.css.matchAll(/var\(--([a-z]+)\)/g)) needVars.add(v[1]);
-    const sel = '.' + cssEscape(u.name) + u.pseudo.map(p => PSEUDO[p]).join('');
+    const sel = u.pseudo.reduce((s, p) => (PSEUDO[p].includes('&') ? PSEUDO[p].replace('&', s) : s + PSEUDO[p]), '.' + cssEscape(u.name));
     let rule = `${sel} { ${u.css} }`;
     if (u.nested) {
       for (const v of u.nested[1].matchAll(/var\(--([a-z]+)\)/g)) needVars.add(v[1]);
@@ -1375,8 +1398,13 @@ function compile(src, opts = {}) {
     if (mode === 'tailwind') continue;
     let sel = b.sel;
     if (k === 'list') {
-      const names = [...new Set(els.flatMap(e => e.utils.filter(u => !u.pseudo.length && !u.media.length && /display: (flex|grid)/.test(u.css)).map(u => '.' + cssEscape(mode === 'inline' ? u.name : u.name))))];
-      sel = ['ul', 'ol', 'menu'].filter(t => els.some(e => e.tag === t)).flatMap(t => names.map(c => t + c)).join(', ');
+      const lay = e => e.utils.filter(u => !u.pseudo.length && !u.media.length && /display: (flex|grid)/.test(u.css));
+      const names = [...new Set(els.flatMap(e => lay(e).map(u => '.' + cssEscape(u.name))))];
+      const tags = ['ul', 'ol', 'menu'].filter(t => els.some(e => e.tag === t));
+      // a list styled only through its items is found by those items: an item
+      // with a class, or a classed element straight inside one
+      const viaItems = els.some(e => !lay(e).length);
+      sel = [...tags.flatMap(t => names.map(c => t + c)), ...(viaItems ? tags.map(t => `${t}:has(> li[class], > li > [class])`) : [])].join(', ');
     }
     if (mode === 'css') defaults.push(`:where(${sel}) { ${b.parts.map(p => p[0]).join('; ')} }`);
     if (b.extra && mode !== 'tailwind') defaults.push(...b.extra);

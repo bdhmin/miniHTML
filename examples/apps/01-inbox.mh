@@ -1,7 +1,9 @@
 ! Inbox
 =Folder
   @#$2 between px3 py2 round hover:bg-gray1 sm
-    | $1
+    span row2
+      icon muted $3
+      | $1
     slot
 =Mail
   li stack1 px4 py3 bb pointer hover:bg-sunk
@@ -16,16 +18,16 @@ flex h-screen
     row2 bold lg
       span size24px round bg-accent
       | Mail
-    primary full [opens=#compose] Compose
+    primary full [opens=#compose] :edit: Compose
     nav stack1
-      Folder Inbox | inbox
+      Folder Inbox | inbox | inbox
         span faint 12
-      Folder Starred | starred
+      Folder Starred | starred | star
         span faint 3
-      Folder Sent | sent
-      Folder Drafts | drafts
+      Folder Sent | sent | send
+      Folder Drafts | drafts | file
         span faint 2
-      Folder Archive | archive
+      Folder Archive | archive | archive
   section full md:w340px shrink0 col br
     stack3 p4 bb
       between
@@ -34,7 +36,7 @@ flex h-screen
           hint [counts="#mails li:not([hidden])"] {n} shown
           primary sm lg:hidden [opens=#compose] Compose
       input:search [filters=#mails] Search mail
-    ul#mails col grow scroll
+    ul#mails grow scroll
       Mail Ada Lovelace | 9:41 | Notes on the engine | I've written up the section on loops. Could you check the
       Mail Alan Turing | 8:02 | Lunch on Thursday? | There's a new place by the lab that does a decent curry.
       Mail Grace Hopper | Yesterday | Compiler review | The A-0 changes are in. Two tests still fail on the tape reader.
@@ -49,14 +51,20 @@ flex h-screen
           semibold Ada Lovelace
           hint to me · 9:41
       row2
-        ghost sm Archive
-        ghost sm Reply
+        ghost sm :archive: Archive
+        ghost sm :send: Reply
     # 2xl Notes on the engine
     stack4 prose relaxed
-      - Hi,
-      - I've written up the section on loops. The engine can repeat a set of cards any number of times, which means the program for the Bernoulli numbers is far shorter than it first looked.
-      - Could you check the table in note G before Friday? I'd rather the mistakes be ours than the printer's.
-      - — A.
+      | Hi,
+
+      | I've written up the section on loops. The engine can repeat a set of
+      | cards any number of times, which means the program for the Bernoulli
+      | numbers is far shorter than it first looked.
+
+      | Could you check the table in note G before Friday? I'd rather the
+      | mistakes be ours than the printer's.
+
+      | — A.
     form stack3 border round-lg p4
       textarea[rows=3] Reply to Ada…
       row2 end

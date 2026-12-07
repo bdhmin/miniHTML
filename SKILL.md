@@ -37,9 +37,10 @@ tag:type#id.class[attr=v bool]@url  util util util  text
   `Label | placeholder` gives the field a label too:
   `input:email[name=email required] Email | you@example.com`. `select Timezone`
   is a labelled select.
-- `- text` is an implied element with text. In a table, `- a | b | c` is a whole row.
-- `| text` is a text-only line, and consecutive `|` lines join into one
-  paragraph; write separate paragraphs as `- text` lines. `<…>` is raw HTML.
+- `- text` is an implied element with text. In a table, `- a | b | c` is a whole
+  row, and a cell may start with a component: `- #2087 | Ada | chip bg-green1 green7 Paid`.
+- `| text` is a text-only line. Consecutive `|` lines are one paragraph, and a
+  blank line between them starts the next, as in Markdown. `<…>` is raw HTML.
   `// …` is a comment.
 - Inline text marks: `**bold**`, `*em*`, `` `code` ``, `[link](/url)`.
 - `style`, `script`, `pre` and `textarea` take indented raw content. In `pre`
@@ -111,7 +112,10 @@ size, min/max) always carry a unit: `size32px`, `w240px`, `maxw640px`, `w50%`,
   line under a title) `container`, and `scrim` (the dimmed full-screen layer a
   dialog sits on, centring it). Prefer these to building a component by hand.
 - variants chain: `hover:` `focus:` `md:` `lg:` `dark:`, as in `md:cols3`
-  and `hover:bg-gray1`.
+  and `hover:bg-gray1`. `peer-checked:` styles an element after a checked
+  input (a radio drawn as a chip: `span border peer-checked:bg-ink peer-checked:white`),
+  `has-checked:` one that holds a checked input, and `group-hover:` one inside a
+  hovered `group`.
 - anything else goes in `{prop: value}`, which becomes inline style.
 
 A word that is not a utility starts the text. A word shaped like one that the

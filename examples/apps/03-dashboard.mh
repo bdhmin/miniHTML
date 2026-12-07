@@ -10,7 +10,9 @@
     {height: $1%} round-sm bg-accent hover:bg-blue7 ease [title="$2: $$1k"]
     span xs faint text-center $2
 =Nav
-  @#$2 row3 px3 py2 round sm hover:bg-gray1 $1
+  @#$2 row3 px3 py2 round sm hover:bg-gray1
+    icon muted $3
+    | $1
 =Share
   stack1
     between
@@ -18,14 +20,6 @@
       span medium $2%
     h8px pill bg-gray2 clip
       h-full pill bg-accent {width: $2%}
-=Order
-  tr
-    - $1
-    - $2
-    - $3
-    td
-      chip xs bg-$51 $5 $4
-    - $6
 
 flex min-h-screen bg-sunk
   aside hidden lg:stack6 w220px shrink0 p4 br bg-surface
@@ -33,11 +27,11 @@ flex min-h-screen bg-sunk
       span size24px round bg-accent
       | Northwind
     nav stack1
-      Nav Overview | overview
-      Nav Reports | reports
-      Nav Customers | customers
-      Nav Products | products
-      Nav Settings | settings
+      Nav Overview | overview | squares
+      Nav Reports | reports | chart
+      Nav Customers | customers | users
+      Nav Products | products | cart
+      Nav Settings | settings | settings
   main grow minw0 stack6 p4 md:p8
     between wrap gap3
       stack1
@@ -49,10 +43,10 @@ flex min-h-screen bg-sunk
           button ghost sm selected:bg-white selected:shadow-sm [aria-selected=true] 30 days
           button ghost sm selected:bg-white selected:shadow-sm 12 months
     grid cols2 lg:cols4 gap4
-      Stat Revenue | $48.2k | +12% | green
-      Stat Orders | 1,284 | +4% | green
-      Stat New customers | 316 | −3% | red
-      Stat Refund rate | 1.2% | −0.4% | green
+      Stat Revenue | $48.2k | :trending-up: 12% | green
+      Stat Orders | 1,284 | :trending-up: 4% | green
+      Stat New customers | 316 | :trending-down: 3% | red
+      Stat Refund rate | 1.2% | :trending-down: 0.4% | green
     grid md:cols3 gap4
       card md:span2 stack4
         between
@@ -83,7 +77,7 @@ flex min-h-screen bg-sunk
           thead bg-sunk muted
             - Order | Customer | Date | Status | Total
           tbody
-            Order #2087 | Ada Lovelace | Dec 3 | Paid | green | $120.00
-            Order #2086 | Alan Turing | Dec 3 | Pending | amber | $64.50
-            Order #2085 | Grace Hopper | Dec 2 | Paid | green | $310.00
-            Order #2084 | Edsger Dijkstra | Dec 1 | Refunded | red | $18.00
+            - #2087 | Ada Lovelace | Dec 3 | chip xs bg-green1 green7 Paid | $120.00
+            - #2086 | Alan Turing | Dec 3 | chip xs bg-amber1 amber7 Pending | $64.50
+            - #2085 | Grace Hopper | Dec 2 | chip xs bg-green1 green7 Paid | $310.00
+            - #2084 | Edsger Dijkstra | Dec 1 | chip xs bg-red1 red7 Refunded | $18.00

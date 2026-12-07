@@ -28,10 +28,10 @@ stack6 p4 md:p8 min-h-screen
       hint 8 cards · due Friday
     row3
       row
-        avatar size32px bg-pink1 pink border2 border-gray0 AL
-        avatar size32px bg-green1 green border2 border-gray0 -ml2 GH
-        avatar size32px bg-amber1 amber border2 border-gray0 -ml2 TB
-      primary Share
+        avatar size32px bg-pink1 pink border2 border-white AL
+        avatar size32px bg-green1 green border2 border-white -ml2 GH
+        avatar size32px bg-amber1 amber border2 border-white -ml2 TB
+      primary :link: Share
   flex gap4 top scroll pb4
     Column To do | todo
       Card Write the release notes | Docs | Fri | AL
