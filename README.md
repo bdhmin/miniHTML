@@ -13,7 +13,7 @@ HTML and CSS, or HTML with Tailwind classes.
 HTML + Tailwind and finishes in 42.8 s. The right side writes MiniHTML and
 finishes in 13.7 s. [Watch the race](assets/race-music.mp4).*
 
-Try it in your browser: [the playground](https://bdhmin.github.io/minihtml/playground/).
+Try it in your browser: [the playground](https://bdhmin.github.io/miniHTML/playground/).
 
 ## The same card, both ways
 
@@ -50,8 +50,10 @@ In Codex, Gemini CLI and the other agents the Skills CLI supports:
 npx skills add bdhmin/minihtml --global --agent '*'
 ```
 
-In Claude.ai or Claude Desktop, download this repository as a ZIP and upload
-it as a skill in Settings.
+In Claude.ai or Claude Desktop, download
+[minihtml.zip](https://github.com/bdhmin/miniHTML/releases/latest/download/minihtml.zip)
+(the skill, the spec and the compiler, 52 KB) and upload it under Skills in
+Settings. Code execution has to be on, because the skill runs the compiler.
 
 Once it is installed, ask for a page as usual. The agent writes MiniHTML,
 compiles it with the bundled compiler, reads the compiler's warnings, and
@@ -192,10 +194,48 @@ page.
 | `SPEC.md` | the grammar, vocabulary, defaults and measurements |
 | `examples/` | eight components and eight app-sized pages |
 | `playground/` | edit MiniHTML in the browser and see the page and the token counts |
-| `demo/` | the race: `node demo/race/server.mjs`, then open `localhost:4747/?prompt=music` |
+| `demo/race/` | the race page and the code that runs a race |
+| `demo/runs/` | every saved race, and the blind judge's verdicts |
 | `bench/` | exact token counts for the examples |
 | `eval/` | the earlier model evaluations and their answers |
-| `test/` | `npm test` |
+| `test/` | the compiler's tests |
+
+## Running it yourself
+
+Clone the repository first. Nothing needs installing for the tests, the
+playground or a replayed race.
+
+```bash
+git clone https://github.com/bdhmin/miniHTML.git && cd miniHTML
+npm test                                     # 55 tests, Node 18.17 or newer
+python3 -m http.server 8000                  # then open localhost:8000/playground/
+```
+
+The race page replays any saved race in `demo/runs/` at its recorded speed:
+
+```bash
+node demo/race/server.mjs
+# open localhost:4747/?replay=music-opus-2026-12-04T17-55-50-712Z.json
+```
+
+A live race (`localhost:4747/?prompt=music&model=opus`, or `sonnet`) runs
+both sides through [Claude Code](https://claude.com/claude-code), so the
+`claude` command has to be installed and signed in, and each race uses your
+Claude account. The five prompts (`dashboard`, `inbox`, `kanban`, `landing`,
+`music`) are in `demo/race/prompts.json`. Each race is saved to `demo/runs/`.
+Claude Code can pass your name and email to the model, so set
+`RACE_SCRUB="Your Name=Sam Lee;you@mail.com=sam@example.com"` to replace them
+in a saved race before you share it.
+
+The other scripts need a little more:
+
+| command | what it does | needs |
+|---|---|---|
+| `uv run --with tiktoken python bench/bench.py` | counts every example's tokens and writes `bench/bench.json` | Python, tiktoken |
+| the same with `--claude` | adds exact counts in Claude's tokenizer | Claude Code, a few cents |
+| `node demo/judge.mjs` | screenshots each saved race and has Claude judge the pairs blind | Claude Code, Playwright |
+| `node demo/summary.mjs` | prints the results table above from `demo/runs/` | nothing |
+| `node demo/record.mjs <run>` | records a replay as an MP4, with the race server running | Playwright, ffmpeg |
 
 ## License
 
